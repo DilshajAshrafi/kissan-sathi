@@ -12,6 +12,7 @@ const port = Number(process.env.PORT || 3000);
 const contentTypes = new Map([
   ['.apk', 'application/vnd.android.package-archive'],
   ['.css', 'text/css; charset=utf-8'],
+  ['.exe', 'application/octet-stream'],
   ['.html', 'text/html; charset=utf-8'],
   ['.jpeg', 'image/jpeg'],
   ['.jpg', 'image/jpeg'],
@@ -101,6 +102,7 @@ async function serveStaticFile(request, response, pathname) {
     '/api',
     '/netlify',
     '/kisaan-sathi-app',
+    '/kisaan-sathi-windows',
     '/.git',
     '/node_modules',
   ];

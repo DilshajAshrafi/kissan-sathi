@@ -189,31 +189,33 @@
   );
 }
 
-.ks-spotlight:hover::after {
-  opacity: 1;
-}
+@media (hover: hover) and (pointer: fine) {
+  .ks-spotlight:hover::after {
+    opacity: 1;
+  }
 
-.ks-spotlight:hover {
-  transform: translate3d(0, -6px, 0);
+  .ks-spotlight:hover {
+    transform: translate3d(0, -6px, 0);
+  }
+
+  .knowledge-card:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 12px 26px rgba(18, 60, 46, 0.12);
+  }
+
+  .weather-day:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(45, 122, 79, 0.45);
+    box-shadow: 0 10px 22px rgba(18, 60, 46, 0.1);
+  }
 }
 
 .knowledge-card {
   transition: transform 0.28s var(--ks-ease-out), box-shadow 0.28s var(--ks-ease-out), background-color 0.25s ease;
 }
 
-.knowledge-card:hover {
-  transform: translate3d(0, -4px, 0);
-  box-shadow: 0 12px 26px rgba(18, 60, 46, 0.12);
-}
-
 .weather-day {
   transition: transform 0.25s var(--ks-ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.weather-day:hover {
-  transform: translate3d(0, -4px, 0);
-  border-color: rgba(45, 122, 79, 0.45);
-  box-shadow: 0 10px 22px rgba(18, 60, 46, 0.1);
 }
 
 /* 8. Button press ripple + golden shimmer on Download App CTA */

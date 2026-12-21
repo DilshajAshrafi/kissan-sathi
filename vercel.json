@@ -28,6 +28,14 @@
     {
       "source": "/Kisaan-Sathi-app/(.*)",
       "destination": "/404.html"
+    },
+    {
+      "source": "/Kisaan-Sathi-windows",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/Kisaan-Sathi-windows/(.*)",
+      "destination": "/404.html"
     }
   ]
 }

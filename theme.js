@@ -1,4 +1,5 @@
 (() => {
+  let activeViewTransition;
   window.kisaanSathiViewTransition = (trigger, update) => {
     if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       update();
@@ -16,7 +17,21 @@
     document.documentElement.style.setProperty('--theme-reveal-x', `${x}px`);
     document.documentElement.style.setProperty('--theme-reveal-y', `${y}px`);
     document.documentElement.style.setProperty('--theme-reveal-radius', `${radius}px`);
-    document.startViewTransition(update);
+    if (activeViewTransition) {
+      try {
+        activeViewTransition.skipTransition();
+      } catch {
+        // Ignore if already finished.
+      }
+    }
+    const transition = document.startViewTransition(update);
+    activeViewTransition = transition;
+    transition.ready?.catch(() => {});
+    transition.finished?.catch(() => {}).finally(() => {
+      if (activeViewTransition === transition) {
+        activeViewTransition = undefined;
+      }
+    });
   };
 
   window.kisaanSathiLanguageTransition = (trigger, update) => {

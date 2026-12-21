@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kisaan-sathi-v28';
+const CACHE_NAME = 'kisaan-sathi-v31';
 const APP_SHELL = [
   './',
   './index.html',
@@ -27,6 +27,7 @@ function shouldSkipCache(url) {
   const lowerPath = url.pathname.toLowerCase();
   return (
     lowerPath.endsWith('.apk') ||
+    lowerPath.endsWith('.exe') ||
     lowerPath.endsWith('.mp4') ||
     lowerPath.startsWith('/api/')
   );

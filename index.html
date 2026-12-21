@@ -10,9 +10,9 @@
       content="Kisaan Sathi provides farming guidance, crop health support, irrigation advice, government scheme assistance, and emergency agricultural help."
     />
     <link rel="stylesheet" href="theme.css?v=4" />
-    <link rel="stylesheet" href="agri-assistant.css?v=3" />
-    <link rel="stylesheet" href="site-enhancements.css?v=12" />
-    <link rel="stylesheet" href="motion.css?v=1" />
+    <link rel="stylesheet" href="agri-assistant.css?v=4" />
+    <link rel="stylesheet" href="site-enhancements.css?v=13" />
+    <link rel="stylesheet" href="motion.css?v=2" />
     <script>
       const savedTheme = localStorage.getItem('kisaanSathiTheme');
       if (savedTheme === 'dark') {
@@ -1217,7 +1217,18 @@
         }
 
         .cta-band {
-          padding: 30px 22px;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 28px 22px;
+        }
+
+        .cta-band .btn {
+          width: 100%;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+          font-size: 16px;
         }
 
         .footer-inner {
@@ -1391,7 +1402,7 @@
         position: relative;
         isolation: isolate;
         overflow: hidden;
-        padding: 88px 0 84px;
+        padding: 58px 0 60px;
         background:
           radial-gradient(ellipse at 85% 8%, rgba(255, 255, 255, 0.9), transparent 26%),
           linear-gradient(150deg, #e7f1df 0%, #f8f6e9 54%, #f1ead4 100%);
@@ -1727,11 +1738,18 @@
       }
 
       .homepage-redesign .floating-card {
-        right: -28px;
-        bottom: 34px;
-        max-width: 250px;
+        right: 16px;
+        bottom: 24px;
+        max-width: 245px;
         border: 1px solid rgba(255, 255, 255, 0.75);
         box-shadow: 0 18px 38px rgba(24, 53, 35, 0.18);
+      }
+
+      @media (min-width: 1240px) {
+        .homepage-redesign .floating-card {
+          right: -18px;
+          bottom: 34px;
+        }
       }
 
       .homepage-redesign .section {
@@ -2850,7 +2868,7 @@
         });
       }
     </script>
-    <script src="theme.js?v=3"></script>
+    <script src="theme.js?v=4"></script>
     <script src="language-manager.js?v=3"></script>
     <script src="agri-assistant.js?v=4"></script>
     <script src="site-enhancements.js?v=25"></script>

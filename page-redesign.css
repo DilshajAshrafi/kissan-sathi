@@ -113,9 +113,22 @@ body.support-page-redesign {
 }
 
 .support-page-redesign .toolbar,
-.support-page-redesign .guide-toolbar {
+.support-page-redesign .guide-toolbar,
+.support-page-redesign .page-top {
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: clamp(24px, 4vw, 38px);
+}
+
+.support-page-redesign .agri-assistant-actions {
+  margin-left: auto;
+}
+
+@media (max-width: 520px) {
+  .support-page-redesign .agri-assistant-actions {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 .support-page-redesign .icon,
