@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { Readable } from 'node:stream';
-import { extname, resolve, sep } from 'node:path';
+import { extname, relative, resolve, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleChatRequest } from './chat-handler.mjs';
 
@@ -57,6 +57,27 @@ async function handleChat(request, response) {
   }
 }
 
+async function sendNotFound(response) {
+  const notFoundPath = resolve(rootDirectory, '404.html');
+  try {
+    const info = await stat(notFoundPath);
+    if (info.isFile()) {
+      response.writeHead(404, {
+        'content-type': 'text/html; charset=utf-8',
+        'content-length': info.size,
+        'x-content-type-options': 'nosniff',
+        'referrer-policy': 'same-origin',
+      });
+      createReadStream(notFoundPath).pipe(response);
+      return;
+    }
+  } catch {
+    // Fall back to plain text 404.
+  }
+  response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+  response.end('Not found');
+}
+
 async function serveStaticFile(request, response, pathname) {
   let decodedPath;
   try {
@@ -67,29 +88,33 @@ async function serveStaticFile(request, response, pathname) {
     return;
   }
 
-  const requestedPath = decodedPath === '/' ? '/index.html' : decodedPath;
+  const normalizedPath = decodedPath.replaceAll('\\', '/');
+  const requestedPath = normalizedPath === '/' ? '/index.html' : normalizedPath;
+  const normalizedLower = requestedPath.toLowerCase();
   const filePath = resolve(rootDirectory, `.${requestedPath}`);
+  const relativePath = relative(rootDirectory, filePath);
   const privatePaths = [
     '/server.mjs',
     '/chat-handler.mjs',
     '/package.json',
     '/api/chat.js',
+    '/api',
     '/netlify',
+    '/kisaan-sathi-app',
     '/.git',
     '/node_modules',
   ];
   const containsHiddenPath = requestedPath.split('/').some((segment) => segment.startsWith('.'));
-  if (filePath !== rootDirectory && !filePath.startsWith(rootDirectory)) {
+  if (relativePath.startsWith('..') || isAbsolute(relativePath)) {
     response.writeHead(403);
     response.end('Forbidden');
     return;
   }
   if (
     containsHiddenPath ||
-    privatePaths.some((privatePath) => requestedPath === privatePath || requestedPath.startsWith(`${privatePath}/`))
+    privatePaths.some((privatePath) => normalizedLower === privatePath || normalizedLower.startsWith(`${privatePath}/`))
   ) {
-    response.writeHead(404);
-    response.end('Not found');
+    await sendNotFound(response);
     return;
   }
 
@@ -97,15 +122,13 @@ async function serveStaticFile(request, response, pathname) {
   try {
     fileInfo = await stat(filePath);
   } catch {
-    response.writeHead(404);
-    response.end('Not found');
+    await sendNotFound(response);
     return;
   }
 
   const contentType = contentTypes.get(extname(filePath).toLowerCase());
   if (!fileInfo.isFile() || !contentType) {
-    response.writeHead(404);
-    response.end('Not found');
+    await sendNotFound(response);
     return;
   }
 

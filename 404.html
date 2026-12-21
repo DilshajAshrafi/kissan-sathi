@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Kisaan Sathi | Page Not Found</title>
+    <script>
+      if (localStorage.getItem('kisaanSathiTheme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <style>
+      :root {
+        --green-900: #123c2e;
+        --green-800: #1b5941;
+        --green-600: #4b9461;
+        --green-100: #e6f0e4;
+        --text: #20352a;
+        --muted: #637267;
+        --white: #ffffff;
+        --shadow: 0 24px 70px rgba(32, 60, 41, 0.12);
+      }
+      :root[data-theme="dark"] {
+        --green-900: #d6f2e2;
+        --green-800: #a8dbbc;
+        --green-600: #3b9868;
+        --green-100: #20392d;
+        --text: #e7eee9;
+        --muted: #b4c1b9;
+        --white: #f4f8f5;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: linear-gradient(180deg, #f5f2e8 0%, #edf4eb 100%);
+      }
+      :root[data-theme="dark"] body {
+        background: linear-gradient(180deg, #111b16 0%, #17251e 100%);
+      }
+      .card {
+        width: min(560px, 100%);
+        padding: clamp(28px, 6vw, 48px);
+        border: 1px solid rgba(32, 74, 49, 0.12);
+        border-radius: 28px;
+        background: rgba(255, 253, 247, 0.96);
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+      :root[data-theme="dark"] .card {
+        border-color: rgba(214, 242, 226, 0.14);
+        background: rgba(30, 43, 35, 0.97);
+      }
+      .icon {
+        display: grid;
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 18px;
+        place-items: center;
+        border-radius: 20px;
+        background: var(--green-100);
+        font-size: 2rem;
+      }
+      h1 {
+        margin: 0 0 12px;
+        color: var(--green-900);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 5vw, 2.8rem);
+      }
+      p {
+        margin: 0 0 26px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 22px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--green-600), var(--green-800));
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid #d7a64a;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="icon" aria-hidden="true">🌾</div>
+      <h1>Page not found</h1>
+      <p>The page you are looking for does not exist or has been moved. Return to Kisaan Sathi to continue exploring farming guides and support.</p>
+      <a href="/index.html">Back to Home</a>
+    </main>
+  </body>
+</html>

@@ -72,7 +72,7 @@ function validateChatPayload(payload) {
     return null;
   }
 
-  const messages = [];
+  const rawMessages = [];
   for (const message of payload.messages) {
     if (
       !message ||
@@ -83,10 +83,25 @@ function validateChatPayload(payload) {
     ) {
       return null;
     }
-    messages.push({
+    rawMessages.push({
       role: message.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: message.content.trim() }],
     });
+  }
+
+  // Gemini requires conversation history to start with a user turn.
+  const firstUserIndex = rawMessages.findIndex((message) => message.role === 'user');
+  if (firstUserIndex === -1) {
+    return null;
+  }
+  const messages = [];
+  for (const message of rawMessages.slice(firstUserIndex)) {
+    const previous = messages.at(-1);
+    if (previous && previous.role === message.role) {
+      previous.parts[0].text = `${previous.parts[0].text}\n\n${message.parts[0].text}`;
+    } else {
+      messages.push(message);
+    }
   }
 
   if (messages.at(-1).role !== 'user') {
@@ -172,6 +187,11 @@ export async function handleChatRequest(request, { clientId } = {}) {
     te: 'Telugu',
     ur: 'Urdu',
   };
+  const generationConfig = { maxOutputTokens: 1200 };
+  if (model.startsWith('gemini-2.5-flash')) {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
+
   let upstreamResponse;
   try {
     upstreamResponse = await fetch(
@@ -189,7 +209,7 @@ export async function handleChatRequest(request, { clientId } = {}) {
             }],
           },
           contents: chat.messages,
-          generationConfig: { maxOutputTokens: 700 },
+          generationConfig,
         }),
         signal: AbortSignal.timeout(45_000),
       }

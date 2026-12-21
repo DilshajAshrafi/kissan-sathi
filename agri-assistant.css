@@ -290,8 +290,15 @@
   color: #ffd9ca;
 }
 
+:root[data-theme="dark"] .agri-help-panel {
+  border-color: rgba(214, 242, 226, 0.16);
+  background: #18251d;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+}
+
 :root[data-theme="dark"] .agri-assistant-welcome,
 :root[data-theme="dark"] .agri-assistant-disclaimer {
+  background: #18251d;
   color: #b4c1b9;
 }
 
@@ -318,6 +325,10 @@
 
 :root[data-theme="dark"] .agri-assistant-form input::placeholder {
   color: #b4c1b9;
+}
+
+:root[data-theme="dark"] .agri-assistant-messages .agri-assistant-welcome {
+  background: transparent;
 }
 
 @media (max-width: 520px) {

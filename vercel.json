@@ -12,6 +12,22 @@
     {
       "source": "/chat-handler.mjs",
       "destination": "/404.html"
+    },
+    {
+      "source": "/package.json",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/netlify/(.*)",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/Kisaan-Sathi-app",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/Kisaan-Sathi-app/(.*)",
+      "destination": "/404.html"
     }
   ]
 }

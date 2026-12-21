@@ -43,6 +43,7 @@
 .weather-location-button { min-height: 44px; }
 .weather-place-choice:not([hidden]) { display: block; }
 .weather-location-status { grid-column: 1 / -1; margin: 0; color: #9c342a; font-size: .88rem; }
+:root[data-theme="dark"] .weather-location-status { color: #ff9a8f; }
 .weather-location-status[hidden] { display: none; }
 .weather-place-privacy { grid-column: 1 / -1; margin: -6px 0 0; color: var(--muted); font-size: .8rem; }
 .weather-preferences { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 18px; margin-top: 14px; }
@@ -80,8 +81,10 @@
 .testimonial-card { margin: 0; padding: 20px; border-left: 4px solid var(--green-600); border-radius: 14px; background: var(--green-100); }
 .testimonial-card p { margin: 0 0 10px; }
 .testimonial-card cite { color: var(--green-900); font-weight: 700; font-style: normal; }
-.whatsapp-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; color: #176b3a; font-weight: 700; text-decoration: none; }
-.offline-status { position: fixed; right: 18px; bottom: 18px; z-index: 20; padding: 10px 14px; border-radius: 999px; background: var(--green-900); color: var(--white); font-size: .85rem; box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+.whatsapp-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; color: #f5ce67; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.whatsapp-link:hover { color: #fff4c2; }
+.offline-status { position: fixed; right: 18px; bottom: 18px; z-index: 25; padding: 10px 14px; border-radius: 999px; background: #123c2e; color: #f4f8f5; font-size: .85rem; box-shadow: 0 8px 20px rgba(0,0,0,.22); }
+:root[data-theme="dark"] .offline-status { border: 1px solid rgba(214, 242, 226, 0.25); background: #20392d; color: #e7eee9; }
 .offline-status[hidden] { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 :root[data-theme="dark"] .homepage-redesign .enhancement-card { background: #18251e; border-color: rgba(214, 242, 226, 0.14); }

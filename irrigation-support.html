@@ -67,7 +67,7 @@
       p, li { color: var(--muted); }
       ul { padding-left: 24px; }
       .intro-lead { font-size: 1.12rem; font-weight: 700; color: var(--green-800); }
-      .irrigation-video { width: 100%; min-height: 260px; margin: 26px 0; display: grid; place-items: center; border: 2px dashed rgba(45, 139, 95, 0.35); border-radius: 20px; background: linear-gradient(135deg, #e7f5eb, #f7fbf8); color: var(--green-800); text-align: center; font-weight: 700; }
+      .irrigation-video { width: 100%; display: block; margin: 26px 0; border: 1px solid rgba(45, 139, 95, 0.25); border-radius: 20px; background: #0f241b; }
       .service-list { list-style: none; padding: 0; }
       .service-list li { margin: 14px 0; padding: 16px 18px; border-radius: 16px; background: var(--green-100); }
       .service-list strong { display: block; margin-bottom: 4px; color: var(--green-900); }
@@ -75,8 +75,8 @@
       .support-button { display: inline-flex; padding: 13px 20px; border-radius: 999px; background: linear-gradient(135deg, var(--green-600), var(--green-800)); color: var(--white); font-weight: 700; text-decoration: none; }
       .support-button.secondary { background: var(--green-100); color: var(--green-900); }
       .contact-details { margin-top: 20px; padding: 18px; border-left: 4px solid var(--green-600); background: #f5faf6; }
-      .contact-details a,
-      :root[data-theme="dark"] .page-card .contact-details a { color: #1b5941 !important; }
+      .contact-details a { color: #1b5941; font-weight: 700; }
+      :root[data-theme="dark"] .page-card .contact-details a { color: #a8dbbc !important; }
       :root[data-theme="dark"] .page-card .contact-details { background: #20392d; }
       li + li { margin-top: 8px; }
       .back-link {
@@ -114,28 +114,29 @@
           </div>
         </details>
       </div>
-      <h1 data-en="Kisaan Sathi - Irrigation Support">Kisaan Sathi - Irrigation Support</h1>
-      <p class="intro-lead" data-en="Maximizing Every Drop for a Bountiful Harvest">Maximizing Every Drop for a Bountiful Harvest</p>
-      <p>Welcome to the Kisaan Sathi Irrigation Support Center. We understand that timely and efficient watering is the foundation of a successful crop. Our goal is to equip you with the right irrigation techniques to conserve water, maintain optimal soil health, and help your fields thrive.</p>
+      <h1 data-en="Kisaan Sathi - Irrigation Support" data-hi="किसान साथी - सिंचाई सहायता">Kisaan Sathi - Irrigation Support</h1>
+      <p class="intro-lead" data-en="Maximizing Every Drop for a Bountiful Harvest" data-hi="भरपूर उपज के लिए हर बूंद का सही उपयोग">Maximizing Every Drop for a Bountiful Harvest</p>
+      <p data-en="Welcome to the Kisaan Sathi Irrigation Support Center. We understand that timely and efficient watering is the foundation of a successful crop. Our goal is to equip you with the right irrigation techniques to conserve water, maintain optimal soil health, and help your fields thrive." data-hi="किसान साथी सिंचाई सहायता केंद्र में आपका स्वागत है। समय पर और कुशल सिंचाई एक सफल फसल की नींव होती है। हमारा लक्ष्य आपको पानी बचाने, मिट्टी का स्वास्थ्य बनाए रखने और खेत को हरा-भरा रखने की सही सिंचाई तकनीकें देना है।">Welcome to the Kisaan Sathi Irrigation Support Center. We understand that timely and efficient watering is the foundation of a successful crop. Our goal is to equip you with the right irrigation techniques to conserve water, maintain optimal soil health, and help your fields thrive.</p>
       <video class="irrigation-video" controls preload="metadata" aria-label="Ground, soil, and drip irrigation video"><source src="irrigation-video.mp4" type="video/mp4" />Your browser does not support embedded video. <a href="irrigation-video.mp4" download>Download the irrigation video</a>.</video>
-      <h2>Our Irrigation Support Services</h2>
+      <h2 data-en="Our Irrigation Support Services" data-hi="हमारी सिंचाई सहायता सेवाएँ">Our Irrigation Support Services</h2>
       <ul class="service-list">
-        <li><strong>Modern Irrigation Setup</strong>Step-by-step guidance on installing highly efficient drip and sprinkler systems. Deliver water directly to the roots, save resources, and significantly reduce weed growth.</li>
-        <li><strong>Soil &amp; Moisture Management</strong>Smart irrigation strategies tailored to your specific soil type (clay, sandy, or loam) to prevent waterlogging, maintain moisture, and keep your land fertile.</li>
-        <li><strong>Maintenance &amp; Troubleshooting</strong>Quick and practical solutions for everyday farming challenges—whether it is a leaking pipe, sudden pressure drop, blocked nozzles, or pump and motor malfunctions.</li>
-        <li><strong>Crop-Specific Watering Schedules</strong>Every crop has different water requirements. We help you design customized irrigation schedules based on the specific crop type and its current growth stage.</li>
+        <li><strong data-en="Modern Irrigation Setup" data-hi="आधुनिक सिंचाई व्यवस्था">Modern Irrigation Setup</strong><span data-en="Step-by-step guidance on installing highly efficient drip and sprinkler systems. Deliver water directly to the roots, save resources, and significantly reduce weed growth." data-hi="कुशल ड्रिप और स्प्रिंकलर सिस्टम लगाने का चरण-दर-चरण मार्गदर्शन। पानी सीधे जड़ों तक पहुँचाएं, संसाधन बचाएं और खरपतवार कम करें।">Step-by-step guidance on installing highly efficient drip and sprinkler systems. Deliver water directly to the roots, save resources, and significantly reduce weed growth.</span></li>
+        <li><strong data-en="Soil &amp; Moisture Management" data-hi="मिट्टी और नमी प्रबंधन">Soil &amp; Moisture Management</strong><span data-en="Smart irrigation strategies tailored to your specific soil type (clay, sandy, or loam) to prevent waterlogging, maintain moisture, and keep your land fertile." data-hi="चिकनी, रेतीली या दोमट मिट्टी के अनुसार स्मार्ट सिंचाई योजना, ताकि जलभराव रुके, नमी बनी रहे और भूमि उपजाऊ रहे।">Smart irrigation strategies tailored to your specific soil type (clay, sandy, or loam) to prevent waterlogging, maintain moisture, and keep your land fertile.</span></li>
+        <li><strong data-en="Maintenance &amp; Troubleshooting" data-hi="रखरखाव और समस्या समाधान">Maintenance &amp; Troubleshooting</strong><span data-en="Quick and practical solutions for everyday farming challenges—whether it is a leaking pipe, sudden pressure drop, blocked nozzles, or pump and motor malfunctions." data-hi="पाइप लीक, दबाव कम होना, बंद नोज़ल या पंप व मोटर की खराबी जैसी रोज़मर्रा की समस्याओं का तुरंत और व्यावहारिक समाधान।">Quick and practical solutions for everyday farming challenges—whether it is a leaking pipe, sudden pressure drop, blocked nozzles, or pump and motor malfunctions.</span></li>
+        <li><strong data-en="Crop-Specific Watering Schedules" data-hi="फसल के अनुसार सिंचाई समय-सारणी">Crop-Specific Watering Schedules</strong><span data-en="Every crop has different water requirements. We help you design customized irrigation schedules based on the specific crop type and its current growth stage." data-hi="हर फसल की पानी की ज़रूरत अलग होती है। हम फसल के प्रकार और उसकी अवस्था के अनुसार सिंचाई योजना बनाने में मदद करते हैं।">Every crop has different water requirements. We help you design customized irrigation schedules based on the specific crop type and its current growth stage.</span></li>
       </ul>
-      <h2>Why Choose Kisaan Sathi?</h2>
-      <p>We do more than just give advice; we understand the reality of your fields. Our mission is to be your true farming companion—helping you lower your input costs, save water, and maximize your overall farming income.</p>
-      <h2>Facing an irrigation issue? We are here to help:</h2>
+      <h2 data-en="Why Choose Kisaan Sathi?" data-hi="किसान साथी क्यों चुनें?">Why Choose Kisaan Sathi?</h2>
+      <p data-en="We do more than just give advice; we understand the reality of your fields. Our mission is to be your true farming companion—helping you lower your input costs, save water, and maximize your overall farming income." data-hi="हम केवल सलाह ही नहीं देते, बल्कि आपके खेत की वास्तविक जरूरतों को समझते हैं। हमारा उद्देश्य लागत घटाने, पानी बचाने और खेती की आय बढ़ाने में आपका सच्चा साथी बनना है।">We do more than just give advice; we understand the reality of your fields. Our mission is to be your true farming companion—helping you lower your input costs, save water, and maximize your overall farming income.</p>
+      <h2 data-en="Facing an irrigation issue? We are here to help:" data-hi="सिंचाई की समस्या आ रही है? हम मदद के लिए तैयार हैं:">Facing an irrigation issue? We are here to help:</h2>
       <div class="support-actions">
-        <a class="support-button" href="index.html#contact">Report an Issue / Help Center</a>
-        <a class="support-button secondary" href="tel:+918081392456">Talk to Our Experts</a>
+        <a class="support-button" href="index.html#contact" data-en="Report an Issue / Help Center" data-hi="समस्या दर्ज करें / सहायता केंद्र">Report an Issue / Help Center</a>
+        <a class="support-button secondary" href="tel:+918081392456" data-en="Talk to Our Experts" data-hi="हमारे विशेषज्ञों से बात करें">Talk to Our Experts</a>
       </div>
       <div class="contact-details">
-        <p><strong>Call Us:</strong> <a href="tel:+918081392456">+91 80813 92456</a></p>
-        <p><strong>WhatsApp:</strong> <a href="https://wa.me/918081392456">+91 80813 92456</a></p>
-      </div>      <section class="field-guide-panel">
+        <p><strong data-en="Call Us:" data-hi="कॉल करें:">Call Us:</strong> <a href="tel:+918081392456">+91 80813 92456</a></p>
+        <p><strong data-en="WhatsApp:" data-hi="व्हाट्सऐप:">WhatsApp:</strong> <a href="https://wa.me/918081392456">+91 80813 92456</a></p>
+      </div>
+      <section class="field-guide-panel">
         <div class="section-head">
           <h2 data-en="A simple field-ready checklist" data-hi="खेत के लिए एक सरल चेकलिस्ट">A simple field-ready checklist</h2>
           <p data-en="A few regular checks can help you spot problems early and make more informed farm decisions." data-hi="कुछ नियमित जांच से समस्याओं को जल्दी पहचानने और खेती के बेहतर फैसले लेने में मदद मिल सकती है।">A few regular checks can help you spot problems early and make more informed farm decisions.</p>
@@ -186,8 +187,8 @@
       });
       setLanguage(isHindi);
     </script>
-    <script src="theme.js"></script>
-    <script src="language-manager.js"></script>
-    <script src="agri-assistant.js"></script>
+    <script src="theme.js?v=2"></script>
+    <script src="language-manager.js?v=2"></script>
+    <script src="agri-assistant.js?v=3"></script>
   </body>
 </html>

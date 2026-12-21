@@ -1,11 +1,12 @@
 (() => {
   const crops = {
-    rice: { name: 'Rice', days: 3, water: 7 },
-    wheat: { name: 'Wheat', days: 5, water: 5 },
-    tomato: { name: 'Tomato', days: 2, water: 4 },
-    cotton: { name: 'Cotton', days: 6, water: 6 },
-    vegetables: { name: 'Vegetables', days: 2, water: 4 },
+    rice: { name: 'Rice', days: 3, water: 60 },
+    wheat: { name: 'Wheat', days: 14, water: 45 },
+    tomato: { name: 'Tomato', days: 4, water: 25 },
+    cotton: { name: 'Cotton', days: 10, water: 40 },
+    vegetables: { name: 'Vegetables', days: 4, water: 25 },
   };
+  const litresPerMmPerAcre = 4047;
   const toolCopy = {
     en: {
       title: 'Useful tools for your farm', intro: 'Simple planning tools to help you make better everyday field decisions.',
@@ -88,6 +89,11 @@
     document.querySelectorAll('#crop-choice option, #soil-crop option, #irrigation-crop option').forEach((option) => { option.textContent = cropNames.hi?.[option.value] && document.documentElement.lang === 'hi' ? cropNames.hi[option.value] : crops[option.value].name; });
     document.querySelectorAll('#soil-type option').forEach((option) => { option.textContent = document.documentElement.lang === 'hi' ? soilNames.hi[option.value] : ({ loam: 'Loam', clay: 'Clay', sandy: 'Sandy' }[option.value]); });
     updateCrop(); updateFieldPlan();
+    if (document.querySelector('#water-result')?.dataset.calculated === 'true') {
+      calculateWater();
+    }
+    updateWhatsAppLabel();
+    updateConnection();
   };
   document.documentElement.addEventListener('languagechange', () => {
     updateToolLanguage();
@@ -127,12 +133,26 @@
   document.querySelector('#plan-field')?.addEventListener('click', updateFieldPlan);
   updateFieldPlan();
 
-  document.querySelector('#calculate-water')?.addEventListener('click', () => {
-    const acres = Number(document.querySelector('#field-size').value); const crop = crops[document.querySelector('#irrigation-crop').value]; const result = document.querySelector('#water-result');
-    if (!Number.isFinite(acres) || acres <= 0) { result.textContent = 'Enter a field size greater than 0.'; return; }
-    const name = document.documentElement.lang === 'hi' ? cropNames.hi[document.querySelector('#irrigation-crop').value] : crop.name;
-    result.textContent = document.documentElement.lang === 'hi' ? `शुरुआती अनुमान: हर सिंचाई में लगभग ${Math.round(acres * crop.water * 1000).toLocaleString()} लीटर पानी, हर ${crop.days}–${crop.days + 1} दिन में। पानी देने से पहले मिट्टी की नमी जांचें।` : `Starting estimate: about ${Math.round(acres * crop.water * 1000).toLocaleString()} litres per irrigation, every ${crop.days}-${crop.days + 1} days. Check soil moisture before watering.`;
-  });
+  const calculateWater = () => {
+    const isHindi = document.documentElement.lang === 'hi';
+    const acres = Number(document.querySelector('#field-size').value);
+    const cropKey = document.querySelector('#irrigation-crop').value;
+    const crop = crops[cropKey];
+    const result = document.querySelector('#water-result');
+    if (!Number.isFinite(acres) || acres <= 0) {
+      result.dataset.calculated = 'false';
+      result.textContent = isHindi
+        ? '0 से अधिक खेत का आकार दर्ज करें।'
+        : 'Enter a field size greater than 0.';
+      return;
+    }
+    const litres = Math.round(acres * crop.water * litresPerMmPerAcre);
+    result.dataset.calculated = 'true';
+    result.textContent = isHindi
+      ? `शुरुआती अनुमान (~${crop.water} मिमी गहराई): हर सिंचाई में लगभग ${litres.toLocaleString('en-IN')} लीटर पानी, हर ${crop.days}–${crop.days + 2} दिन में। पानी देने से पहले मिट्टी की नमी जांचें।`
+      : `Starting estimate (~${crop.water} mm depth): about ${litres.toLocaleString('en-IN')} litres per irrigation, every ${crop.days}-${crop.days + 2} days. Check soil moisture before watering.`;
+  };
+  document.querySelector('#calculate-water')?.addEventListener('click', calculateWater);
 
   const weatherResult = document.querySelector('#weather-result');
   const weatherFetchStatus = document.querySelector('#weather-fetch-status');
@@ -487,13 +507,25 @@
   window.setInterval(() => {
     if (!weatherPreferences.dataSaver) loadLocalWeather();
   }, 15 * 60 * 1000);
-  updateToolLanguage();
   document.querySelector('#knowledge-search')?.addEventListener('input', (event) => { const term = event.target.value.toLowerCase().trim(); document.querySelectorAll('.knowledge-card').forEach((card) => { card.hidden = Boolean(term) && !`${card.dataset.search} ${card.textContent}`.toLowerCase().includes(term); }); });
 
   const cta = document.querySelector('.cta-band');
-  if (cta && !cta.querySelector('.whatsapp-link')) { const link = document.createElement('a'); link.className = 'whatsapp-link'; link.href = `https://wa.me/918081392456?text=${encodeURIComponent('Hello Kisaan Sathi, I need farming support.')}`; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Message us on WhatsApp'; cta.querySelector('div')?.append(link); }
+  let whatsappLink = cta?.querySelector('.whatsapp-link');
+  if (cta && !whatsappLink) { whatsappLink = document.createElement('a'); whatsappLink.className = 'whatsapp-link'; whatsappLink.href = `https://wa.me/918081392456?text=${encodeURIComponent('Hello Kisaan Sathi, I need farming support.')}`; whatsappLink.target = '_blank'; whatsappLink.rel = 'noopener'; cta.querySelector('div')?.append(whatsappLink); }
+  const updateWhatsAppLabel = () => {
+    if (whatsappLink) whatsappLink.textContent = document.documentElement.lang === 'hi' ? 'व्हाट्सऐप पर संदेश भेजें' : 'Message us on WhatsApp';
+  };
+  updateWhatsAppLabel();
 
   const offlineStatus = document.createElement('div'); offlineStatus.className = 'offline-status'; offlineStatus.hidden = true; offlineStatus.setAttribute('role', 'status'); document.body.append(offlineStatus);
-  const updateConnection = () => { offlineStatus.textContent = navigator.onLine ? 'Back online' : 'You are offline - saved pages remain available'; offlineStatus.hidden = navigator.onLine; }; window.addEventListener('online', updateConnection); window.addEventListener('offline', updateConnection); updateConnection();
+  const updateConnection = () => {
+    const isHindi = document.documentElement.lang === 'hi';
+    offlineStatus.textContent = navigator.onLine
+      ? (isHindi ? 'इंटरनेट फिर से जुड़ा' : 'Back online')
+      : (isHindi ? 'आप ऑफ़लाइन हैं - सहेजे गए पेज उपलब्ध हैं' : 'You are offline - saved pages remain available');
+    offlineStatus.hidden = navigator.onLine;
+  };
+  window.addEventListener('online', updateConnection); window.addEventListener('offline', updateConnection); updateConnection();
+  updateToolLanguage();
   if ('serviceWorker' in navigator && window.location.protocol !== 'file:') navigator.serviceWorker.register('service-worker.js').catch(() => {});
 })();

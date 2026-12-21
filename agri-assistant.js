@@ -27,10 +27,13 @@
       errorOther: 'The agriculture assistant is temporarily unavailable. Please try again shortly.',
       disclaimer: 'AI advice can be inaccurate. Confirm treatment and time-sensitive advice with a qualified local agriculture expert.',
       requestError: 'The assistant could not answer just now. Please try again shortly.',
+      timeoutError: 'The assistant took too long to respond. Please try again shortly.',
+      offlineError: 'Could not reach the chat service. Check your internet connection and try again.',
       networkError: 'The AI chat cannot connect while this page is opened as a file. Configure the server, run npm start, and open http://localhost:3000.',
     },
     hi: {
       launcher: 'कृषि AI से पूछें',
+      help: 'मदद लें',
       open: 'कृषि सहायक खोलें',
       close: 'कृषि सहायक बंद करें',
       callNow: 'अभी कॉल करें',
@@ -55,6 +58,8 @@
       errorOther: 'कृषि सहायक अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर प्रयास करें।',
       disclaimer: 'AI की सलाह गलत हो सकती है। उपचार और समय-संवेदनशील सलाह की पुष्टि स्थानीय कृषि विशेषज्ञ से करें।',
       requestError: 'सहायक अभी जवाब नहीं दे पाया। कृपया थोड़ी देर बाद फिर प्रयास करें।',
+      timeoutError: 'सहायक से जवाब आने में अधिक समय लगा। कृपया थोड़ी देर बाद फिर प्रयास करें।',
+      offlineError: 'चैट सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जांचें और फिर प्रयास करें।',
       networkError: 'पेज को फाइल के रूप में खोलने पर AI चैट काम नहीं करेगी। सर्वर कॉन्फ़िगर करके npm start चलाएं और http://localhost:3000 खोलें।',
     },
   };
@@ -125,7 +130,7 @@
   const disclaimer = element('p', 'agri-assistant-disclaimer', text('disclaimer'));
 
   panel.append(header, messagesContainer, form, disclaimer);
-  const toolbar = document.querySelector('.site-header .nav, .guide-toolbar, .toolbar, .success-toolbar');
+  const toolbar = document.querySelector('.site-header .nav, .guide-toolbar, .toolbar, .success-toolbar, .page-top');
   const actions = element('div', 'agri-assistant-actions');
   const toolbarControls = toolbar?.querySelectorAll('.settings-menu') || [];
   toolbarControls.forEach((control) => actions.append(control));
@@ -171,7 +176,13 @@
     });
   }
 
+  let isUpdatingLabels = false;
   function updateLabels() {
+    if (isUpdatingLabels) {
+      return;
+    }
+    isUpdatingLabels = true;
+    try {
     launcherLabel.textContent = text('launcher');
     callLink.textContent = text('callNow');
     helpSummary.textContent = text('help');
@@ -192,6 +203,21 @@
         console.error('Could not refresh translated assistant labels:', error.message);
       });
     }
+    } finally {
+      isUpdatingLabels = false;
+    }
+  }
+
+  function positionPanel() {
+    const headerElement = document.querySelector('.site-header');
+    if (headerElement && window.matchMedia('(max-width: 640px)').matches) {
+      const bottom = Math.max(78, Math.ceil(headerElement.getBoundingClientRect().bottom) + 8);
+      panel.style.top = `${bottom}px`;
+      panel.style.height = `min(590px, calc(100dvh - ${bottom + 12}px))`;
+    } else {
+      panel.style.top = '';
+      panel.style.height = '';
+    }
   }
 
   function setOpen(isOpen) {
@@ -199,6 +225,8 @@
     launcher.setAttribute('aria-expanded', String(isOpen));
     launcher.setAttribute('aria-label', text(isOpen ? 'close' : 'open'));
     if (isOpen) {
+      helpMenu.open = false;
+      positionPanel();
       updateLabels();
       input.focus();
     }
@@ -228,7 +256,14 @@
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ language: language(), messages: conversation.slice(-10) }),
+        body: JSON.stringify({
+          language: language(),
+          messages: (() => {
+            const recent = conversation.slice(-10);
+            const firstUser = recent.findIndex((item) => item.role === 'user');
+            return firstUser >= 0 ? recent.slice(firstUser) : [{ role: 'user', content }];
+          })(),
+        }),
         signal: AbortSignal.timeout(45_000),
       });
       let result;
@@ -265,9 +300,11 @@
         conversation.splice(0, conversation.length - 10);
       }
     } catch (error) {
-      pendingMessage.textContent = error.name === 'TypeError' || error.name === 'TimeoutError'
-        ? text('networkError')
-        : error.message;
+      pendingMessage.textContent = error.name === 'TimeoutError'
+        ? text('timeoutError')
+        : error.name === 'TypeError'
+          ? (window.location.protocol === 'file:' ? text('networkError') : text('offlineError'))
+          : error.message;
       pendingMessage.dataset.error = 'true';
       conversation.pop();
     } finally {
@@ -288,10 +325,25 @@
     event.preventDefault();
     sendQuestion(input.value);
   });
+  document.addEventListener('pointerdown', (event) => {
+    if (helpMenu.open && !helpMenu.contains(event.target)) {
+      helpMenu.open = false;
+    }
+  });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !panel.hidden) {
-      setOpen(false);
-      launcher.focus();
+    if (event.key === 'Escape') {
+      if (helpMenu.open) {
+        helpMenu.open = false;
+        helpSummary.focus();
+      } else if (!panel.hidden) {
+        setOpen(false);
+        launcher.focus();
+      }
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (!panel.hidden) {
+      positionPanel();
     }
   });
   document.documentElement.addEventListener('languagechange', updateLabels);

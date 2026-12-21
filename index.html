@@ -9,9 +9,9 @@
       name="description"
       content="Kisaan Sathi provides farming guidance, crop health support, irrigation advice, government scheme assistance, and emergency agricultural help."
     />
-    <link rel="stylesheet" href="theme.css?v=2" />
-    <link rel="stylesheet" href="agri-assistant.css" />
-    <link rel="stylesheet" href="site-enhancements.css?v=10" />
+    <link rel="stylesheet" href="theme.css?v=3" />
+    <link rel="stylesheet" href="agri-assistant.css?v=2" />
+    <link rel="stylesheet" href="site-enhancements.css?v=11" />
     <script>
       const savedTheme = localStorage.getItem('kisaanSathiTheme');
       if (savedTheme === 'dark') {
@@ -1053,6 +1053,31 @@
         gap: 14px;
       }
 
+      .contact-form label {
+        display: block;
+        color: var(--green-900);
+        font-size: 0.92rem;
+        font-weight: 700;
+        margin-bottom: -6px;
+      }
+
+      .form-error-message {
+        display: none;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #fff2ed;
+        border: 1px solid #e7b9a8;
+        color: #7b2f1e;
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      :root[data-theme="dark"] .form-error-message {
+        background: #422c27;
+        border-color: #805043;
+        color: #ffd9ca;
+      }
+
       .contact-form input,
       .contact-form textarea {
         width: 100%;
@@ -1921,15 +1946,22 @@
             <form class="contact-form" id="support-form" action="https://formsubmit.co/group11idt@outlook.com" method="POST" enctype="multipart/form-data" target="formsubmit-frame">
               <input type="hidden" name="_subject" value="New Kisaan Sathi support request" />
               <input type="hidden" name="_captcha" value="false" />
-              <input type="text" name="name" placeholder="Your name" aria-label="Your name" required />
-              <input type="email" name="email" placeholder="Email address" aria-label="Email address" required />
-              <input type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" required />
-              <input type="text" name="financial-aid" placeholder="Financial aid" aria-label="Financial aid" />
-              <textarea name="address" placeholder="Address" aria-label="Address"></textarea>
-              <textarea name="message" placeholder="Describe your farming issue" aria-label="Describe your farming issue" required></textarea>
-              <label for="problem-media">Upload a photo or video of the problem</label>
+              <label for="support-name">Your name</label>
+              <input id="support-name" type="text" name="name" placeholder="Your name" required />
+              <label for="support-email">Email address</label>
+              <input id="support-email" type="email" name="email" placeholder="Email address" required />
+              <label for="support-phone">Phone number</label>
+              <input id="support-phone" type="tel" name="phone" placeholder="Phone number" inputmode="tel" required />
+              <label for="support-financial-aid">Financial aid (optional)</label>
+              <input id="support-financial-aid" type="text" name="financial-aid" placeholder="Yes / No or scheme name" />
+              <label for="support-address">Address (optional)</label>
+              <textarea id="support-address" name="address" placeholder="Village, district, state"></textarea>
+              <label for="support-message">Describe your farming issue</label>
+              <textarea id="support-message" name="message" placeholder="Describe your farming issue" required></textarea>
+              <label for="problem-media">Upload a photo or video of the problem (max 5 MB)</label>
               <input id="problem-media" type="file" name="attachment" accept="image/*,video/*" aria-label="Upload a photo or video of the problem" />
-              <button class="btn btn-primary" type="submit" formmethod="POST" formenctype="multipart/form-data">Send Request</button>
+              <div class="form-error-message" id="form-error-message" role="alert"></div>
+              <button class="btn btn-primary" id="support-submit" type="submit" formmethod="POST" formenctype="multipart/form-data">Send Request</button>
             </form>
             <div class="submission-message" id="submission-message" role="status">
               Your form has been submitted. Kindly wait for our team to respond.
@@ -2178,7 +2210,6 @@
         'Agricultural Researcher': 'कृषि शोधकर्ता',
         'Software & Web Tester': 'सॉफ्टवेयर और वेब परीक्षक',
         'Dr. Pushpendra Tyagi': 'डॉ. पुष्पेंद्र त्यागी',
-        'Undertaking Teacher': 'परियोजना मार्गदर्शक शिक्षक',
         '+918081392456': '+918081392456',
         '+918292992959': '+918292992959',
         '+919341055203': '+919341055203',
@@ -2188,7 +2219,6 @@
         'Your form has been submitted. Kindly wait for our team to respond.': 'आपका फॉर्म जमा हो गया है। कृपया हमारी टीम के जवाब की प्रतीक्षा करें।',
         'Kisaan Sathi. All rights reserved to Dilshaj Ashrafi.': 'किसान साथी। सर्वाधिकार दिलशाज अशरफी के पास सुरक्षित हैं।',
         'All rights reserved.': 'सर्वाधिकार सुरक्षित।',
-        'Hardworking Team Member': 'मेहनती टीम सदस्य',
         'Thank You For Visiting Our Website Project': 'हमारी वेबसाइट परियोजना पर आने के लिए धन्यवाद',
       };
 
@@ -2242,6 +2272,18 @@
         }
       }
 
+      window.kisaanSathiRefreshThemeLabel = () => {
+        const isHindiActive = document.documentElement.lang === 'hi';
+        themeToggle.textContent = themeModeLabels[isDark ? 'light' : 'dark'][isHindiActive ? 'hi' : 'en'];
+        const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+        themeToggle.setAttribute('aria-label', isHindiActive
+          ? attributeTranslations[label]
+          : label);
+        themeToggle.title = isHindiActive
+          ? (isDark ? 'लाइट मोड' : 'डार्क मोड')
+          : (isDark ? 'Light mode' : 'Dark mode');
+      };
+
       setTheme(isDark);
       themeToggle.addEventListener('animationend', (event) => {
         if (event.animationName === 'themeToggleChange') {
@@ -2258,6 +2300,9 @@
 
       function translatePage() {
         document.querySelectorAll('body *').forEach((element) => {
+          if (element.closest('script, style, noscript, svg, [aria-hidden="true"], .agri-assistant-message, .settings-menu > summary, .settings-menu-language-label, #site-language, #language-toggle, .settings-menu-status')) {
+            return;
+          }
           element.childNodes.forEach((node) => {
             if (node.nodeType !== Node.TEXT_NODE || !node.nodeValue.trim()) {
               return;
@@ -2296,16 +2341,20 @@
         });
 
         document.querySelectorAll('[aria-label], img[alt]').forEach((element) => {
-          const attribute = element.hasAttribute('aria-label') ? 'aria-label' : 'alt';
-          const englishValue = element.dataset[`english${attribute === 'alt' ? 'Alt' : 'AriaLabel'}`] || element.getAttribute(attribute);
-          if (attribute === 'aria-label' && !element.dataset.englishAriaLabel) {
-            element.dataset.englishAriaLabel = englishValue;
+          if (element.closest('.agri-assistant-message, .settings-menu > summary, .settings-menu-language-label, #site-language, #language-toggle, .settings-menu-status')) {
+            return;
           }
-          if (attribute === 'alt' && !element.dataset.englishAlt) {
-            element.dataset.englishAlt = englishValue;
-          }
-          const originalValue = attribute === 'aria-label' ? element.dataset.englishAriaLabel : element.dataset.englishAlt;
-          element.setAttribute(attribute, isHindi ? (attributeTranslations[originalValue] || originalValue) : originalValue);
+          ['aria-label', 'alt'].forEach((attribute) => {
+            if (!element.hasAttribute(attribute)) {
+              return;
+            }
+            const dataKey = attribute === 'alt' ? 'englishAlt' : 'englishAriaLabel';
+            if (!element.dataset[dataKey]) {
+              element.dataset[dataKey] = element.getAttribute(attribute);
+            }
+            const originalValue = element.dataset[dataKey];
+            element.setAttribute(attribute, isHindi ? (attributeTranslations[originalValue] || originalValue) : originalValue);
+          });
         });
 
         document.documentElement.lang = isHindi ? 'hi' : 'en';
@@ -2335,12 +2384,16 @@
       }
 
       document.querySelectorAll('.feature-detail-link').forEach((featureLink) => {
+        const baseHref = featureLink.getAttribute('href').split('?')[0];
         featureLink.addEventListener('click', () => {
-          const destination = featureLink.getAttribute('href');
           const currentLanguage = window.kisaanSathiCurrentLanguage?.() || (isHindi ? 'hi' : 'en');
-          featureLink.href = currentLanguage === 'en'
-            ? destination
-            : `${destination}?lang=${encodeURIComponent(currentLanguage)}`;
+          const url = new URL(baseHref, window.location.href);
+          if (currentLanguage !== 'en') {
+            url.searchParams.set('lang', currentLanguage);
+          } else {
+            url.searchParams.delete('lang');
+          }
+          featureLink.href = url.href;
         });
       });
 
@@ -2350,30 +2403,80 @@
 
       const supportForm = document.getElementById('support-form');
       const formFrame = document.querySelector('iframe[name="formsubmit-frame"]');
+      const submitButton = document.getElementById('support-submit');
+      const fileInput = document.getElementById('problem-media');
+      const formError = document.getElementById('form-error-message');
+      const maxAttachmentBytes = 5 * 1024 * 1024;
       if (supportForm && formFrame) {
         let submissionPending = false;
+        let submissionTimer;
+
+        const showFormError = (message) => {
+          if (formError) {
+            formError.textContent = message;
+            formError.style.display = 'block';
+          }
+          submissionPending = false;
+          window.clearTimeout(submissionTimer);
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = isHindi ? 'अनुरोध भेजें' : 'Send Request';
+          }
+        };
 
         formFrame.addEventListener('load', () => {
-          if (submissionPending) {
-            const language = window.kisaanSathiCurrentLanguage?.() || (isHindi ? 'hi' : 'en');
-            const confirmationUrl = new URL('request-sent.html', window.location.href);
-            if (language !== 'en') {
-              confirmationUrl.searchParams.set('lang', language);
-            }
-            window.location.href = confirmationUrl.href;
+          if (!submissionPending) {
+            return;
           }
+          window.clearTimeout(submissionTimer);
+          submissionPending = false;
+          const language = window.kisaanSathiCurrentLanguage?.() || (isHindi ? 'hi' : 'en');
+          const confirmationUrl = new URL('request-sent.html', window.location.href);
+          if (language !== 'en') {
+            confirmationUrl.searchParams.set('lang', language);
+          }
+          window.location.href = confirmationUrl.href;
         });
 
         supportForm.addEventListener('submit', (event) => {
           event.preventDefault();
+          if (submissionPending) {
+            return;
+          }
+          if (formError) {
+            formError.style.display = 'none';
+            formError.textContent = '';
+          }
+          if (!navigator.onLine) {
+            showFormError(isHindi
+              ? 'आप ऑफ़लाइन हैं। अनुरोध भेजने के लिए इंटरनेट कनेक्शन जांचें।'
+              : 'You appear to be offline. Check your internet connection and try again.');
+            return;
+          }
+          const selectedFile = fileInput?.files?.[0];
+          if (selectedFile && selectedFile.size > maxAttachmentBytes) {
+            showFormError(isHindi
+              ? 'फ़ाइल का आकार 5 MB से कम होना चाहिए।'
+              : 'Please upload a file smaller than 5 MB.');
+            return;
+          }
           submissionPending = true;
+          if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = isHindi ? 'भेजा जा रहा है…' : 'Sending…';
+          }
+          submissionTimer = window.setTimeout(() => {
+            showFormError(isHindi
+              ? 'अनुरोध भेजने में समय लग रहा है। कृपया फिर प्रयास करें या हमें कॉल करें।'
+              : 'Submission timed out. Please try again or call our helpline.');
+          }, 25_000);
           supportForm.submit();
         });
       }
     </script>
-    <script src="theme.js"></script>
-    <script src="language-manager.js"></script>
-    <script src="agri-assistant.js?v=2"></script>
-  <script src="site-enhancements.js?v=23"></script>
+    <script src="theme.js?v=2"></script>
+    <script src="language-manager.js?v=2"></script>
+    <script src="agri-assistant.js?v=3"></script>
+    <script src="site-enhancements.js?v=24"></script>
   </body>
 </html>

@@ -25,6 +25,11 @@
     ['ur', 'اُردُو', 'Urdu'],
   ];
   const languageCodes = new Set(languages.map(([code]) => code));
+  const rtlLanguages = new Set(['ur', 'ks', 'sd']);
+  const currentPageFile = () => location.pathname.split('/').pop() || 'index.html';
+  const applyDirection = (language) => {
+    document.documentElement.dir = rtlLanguages.has(language) ? 'rtl' : 'ltr';
+  };
   const englishTitleByPath = {
     'index.html': 'Kisaan Sathi | Smart Farming Support',
     'crop-consultation.html': 'Kisaan Sathi | Crop Consultation',
@@ -166,7 +171,7 @@
     const title = document.querySelector('title');
     if (title) {
       records.push({
-        original: englishTitleByPath[location.pathname.split('/').pop()] || title.textContent,
+        original: englishTitleByPath[currentPageFile()] || title.textContent,
         write: (value) => { title.textContent = value; },
       });
     }
@@ -218,19 +223,26 @@
     });
   }
 
+  let isRetranslating = false;
   async function retranslateCurrentContent() {
-    if (activeLanguage === 'en' || activeLanguage === 'hi') {
+    if (isRetranslating || activeLanguage === 'en' || activeLanguage === 'hi') {
       return;
     }
-    const records = collectRecords();
-    const catalog = await loadCatalog(activeLanguage);
-    applyCatalog(records, catalog);
+    isRetranslating = true;
+    try {
+      const records = collectRecords();
+      const catalog = await loadCatalog(activeLanguage);
+      applyCatalog(records, catalog);
+    } finally {
+      isRetranslating = false;
+    }
   }
 
   function restoreEnglish(records) {
     records.forEach((record) => record.write(record.original));
     document.documentElement.lang = 'en';
-    document.title = englishTitleByPath[location.pathname.split('/').pop()] || document.title;
+    applyDirection('en');
+    document.title = englishTitleByPath[currentPageFile()] || document.title;
     if (window.kisaanSathiRefreshThemeLabel) {
       window.kisaanSathiRefreshThemeLabel();
     }
@@ -264,6 +276,7 @@
         await waitForLegacyLanguageToggle();
         activeLanguage = 'hi';
         selector.value = 'hi';
+        applyDirection('hi');
         localStorage.setItem('kisaanSathiLanguage', 'hi');
         setSettingsLabels('hi');
         document.documentElement.dispatchEvent(new Event('languagechange'));
@@ -271,6 +284,7 @@
       }
       if (language === 'en') {
         activeLanguage = 'en';
+        applyDirection('en');
         localStorage.setItem('kisaanSathiLanguage', 'en');
         document.documentElement.dispatchEvent(new Event('languagechange'));
         return;
@@ -279,6 +293,7 @@
       const catalog = await loadCatalog(language);
       const records = collectRecords();
       document.documentElement.lang = language;
+      applyDirection(language);
       setSettingsLabels(language);
       if (window.kisaanSathiRefreshThemeLabel) {
         window.kisaanSathiRefreshThemeLabel();
@@ -371,8 +386,10 @@
         }
         activeLanguage = initialLanguage;
         selector.value = initialLanguage;
+        applyDirection(initialLanguage);
         localStorage.setItem('kisaanSathiLanguage', initialLanguage);
         setSettingsLabels(initialLanguage);
+        document.documentElement.dispatchEvent(new Event('languagechange'));
       })();
     } else {
       selectLanguage(initialLanguage);
