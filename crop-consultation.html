@@ -150,9 +150,10 @@
         .consultation-factors { grid-template-columns: 1fr; }
       }
     </style>
-    <link rel="stylesheet" href="theme.css" />
-    <link rel="stylesheet" href="agri-assistant.css" />
-    <link rel="stylesheet" href="page-redesign.css" />
+    <link rel="stylesheet" href="theme.css?v=4" />
+    <link rel="stylesheet" href="agri-assistant.css?v=3" />
+    <link rel="stylesheet" href="page-redesign.css?v=2" />
+    <link rel="stylesheet" href="motion.css?v=1" />
   </head>
   <body class="support-page-redesign">
     <div class="page-loader" aria-hidden="true"><span class="page-loader-mark">🌾</span></div>
@@ -171,6 +172,13 @@
           </div>
         </details>
       </div>
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html" data-en="Home" data-hi="होम">Home</a>
+        <span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="index.html#services" data-en="Services" data-hi="सेवाएँ">Services</a>
+        <span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="page-breadcrumb-current" data-en="Crop Consultation" data-hi="फसल परामर्श">Crop Consultation</span>
+      </nav>
       <h1 data-en="Crop Consultation" data-hi="फसल परामर्श">Crop Consultation</h1>
       <p data-en="Good crop decisions begin with understanding your field, local conditions, and goals for the season." data-hi="फसल के सही निर्णय आपके खेत, स्थानीय परिस्थितियों और मौसम के लक्ष्यों को समझने से शुरू होते हैं।">Good crop decisions begin with understanding your field, local conditions, and goals for the season.</p>
       <h2 data-en="What to consider" data-hi="किन बातों पर ध्यान दें">What to consider</h2>
@@ -320,8 +328,9 @@
       });
       setLanguage(isHindi);
     </script>
-    <script src="theme.js?v=2"></script>
-    <script src="language-manager.js?v=2"></script>
-    <script src="agri-assistant.js?v=3"></script>
+    <script src="theme.js?v=3"></script>
+    <script src="language-manager.js?v=3"></script>
+    <script src="agri-assistant.js?v=4"></script>
+    <script src="motion.js?v=1"></script>
   </body>
 </html>

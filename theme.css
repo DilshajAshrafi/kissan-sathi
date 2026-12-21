@@ -162,16 +162,7 @@ body {
 }
 
 .page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: grid;
-  place-items: center;
-  background: var(--cream, #f7f5ef);
-  color: var(--green-800);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.35s ease, visibility 0.35s ease;
+  display: none !important;
 }
 
 .page-loader.is-hidden {
@@ -353,8 +344,8 @@ body > main,
 }
 
 :root[data-theme="dark"] body {
-  background: radial-gradient(circle at top, rgba(72, 178, 109, 0.1), transparent 34%),
-    linear-gradient(180deg, #111b16 0%, #17251e 100%);
+  background: radial-gradient(circle at top, rgba(72, 178, 109, 0.08), transparent 34%),
+    linear-gradient(180deg, #0f1914 0%, #14221b 100%);
 }
 
 :root[data-theme="dark"] .page-loader {
@@ -364,8 +355,8 @@ body > main,
 :root[data-theme="dark"] .guide-card,
 :root[data-theme="dark"] .page-card,
 :root[data-theme="dark"] .success-card {
-  background: rgba(30, 43, 35, 0.97);
-  border-color: rgba(214, 242, 226, 0.12);
+  background: #1b2b23;
+  border-color: rgba(214, 242, 226, 0.14);
 }
 
 :root[data-theme="dark"] .field-guide-panel {

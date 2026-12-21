@@ -12,9 +12,10 @@
         document.documentElement.dataset.theme = 'dark';
       }
     </script>
-    <link rel="stylesheet" href="theme.css" />
-    <link rel="stylesheet" href="agri-assistant.css" />
-    <link rel="stylesheet" href="page-redesign.css" />
+    <link rel="stylesheet" href="theme.css?v=4" />
+    <link rel="stylesheet" href="agri-assistant.css?v=3" />
+    <link rel="stylesheet" href="page-redesign.css?v=2" />
+    <link rel="stylesheet" href="motion.css?v=1" />
     <style>
       :root {
         --green-900: #0b3b2a;
@@ -154,6 +155,11 @@
       </header>
 
       <main>
+        <nav class="page-breadcrumb" aria-label="Breadcrumb" style="margin: 0 0 18px;">
+          <a href="index.html" data-en="Home" data-hi="होम">Home</a>
+          <span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+          <span class="page-breadcrumb-current" data-en="Download App" data-hi="ऐप डाउनलोड करें">Download App</span>
+        </nav>
         <section class="hero" aria-labelledby="page-title">
           <div class="hero-copy">
             <span class="eyebrow" data-en="🌱 Your farming companion" data-hi="🌱 खेती में आपका साथी">🌱 Your farming companion</span>
@@ -258,8 +264,9 @@
       });
       setLanguage(isHindi);
     </script>
-    <script src="theme.js?v=2"></script>
-    <script src="language-manager.js?v=2"></script>
-    <script src="agri-assistant.js?v=3"></script>
+    <script src="theme.js?v=3"></script>
+    <script src="language-manager.js?v=3"></script>
+    <script src="agri-assistant.js?v=4"></script>
+    <script src="motion.js?v=1"></script>
   </body>
 </html>

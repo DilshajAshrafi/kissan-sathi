@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kisaan-sathi-v26';
+const CACHE_NAME = 'kisaan-sathi-v28';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,11 +6,13 @@ const APP_SHELL = [
   './theme.css',
   './page-redesign.css',
   './agri-assistant.css',
+  './motion.css',
   './theme.js',
   './language-manager.js',
   './agri-assistant.js',
   './site-enhancements.css',
   './site-enhancements.js',
+  './motion.js',
   './favicon.svg',
   './kisaan-sathi-icon.jpeg',
   './irrigation-support.html',

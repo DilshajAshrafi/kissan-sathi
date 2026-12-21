@@ -93,9 +93,10 @@
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
       }
     </style>
-    <link rel="stylesheet" href="theme.css" />
-    <link rel="stylesheet" href="agri-assistant.css" />
-    <link rel="stylesheet" href="page-redesign.css" />
+    <link rel="stylesheet" href="theme.css?v=4" />
+    <link rel="stylesheet" href="agri-assistant.css?v=3" />
+    <link rel="stylesheet" href="page-redesign.css?v=2" />
+    <link rel="stylesheet" href="motion.css?v=1" />
   </head>
   <body class="support-page-redesign">
     <div class="page-loader" aria-hidden="true"><span class="page-loader-mark">🌾</span></div>
@@ -114,6 +115,13 @@
           </div>
         </details>
       </div>
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html" data-en="Home" data-hi="होम">Home</a>
+        <span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="index.html#services" data-en="Services" data-hi="सेवाएँ">Services</a>
+        <span class="page-breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="page-breadcrumb-current" data-en="Irrigation Support" data-hi="सिंचाई सहायता">Irrigation Support</span>
+      </nav>
       <h1 data-en="Kisaan Sathi - Irrigation Support" data-hi="किसान साथी - सिंचाई सहायता">Kisaan Sathi - Irrigation Support</h1>
       <p class="intro-lead" data-en="Maximizing Every Drop for a Bountiful Harvest" data-hi="भरपूर उपज के लिए हर बूंद का सही उपयोग">Maximizing Every Drop for a Bountiful Harvest</p>
       <p data-en="Welcome to the Kisaan Sathi Irrigation Support Center. We understand that timely and efficient watering is the foundation of a successful crop. Our goal is to equip you with the right irrigation techniques to conserve water, maintain optimal soil health, and help your fields thrive." data-hi="किसान साथी सिंचाई सहायता केंद्र में आपका स्वागत है। समय पर और कुशल सिंचाई एक सफल फसल की नींव होती है। हमारा लक्ष्य आपको पानी बचाने, मिट्टी का स्वास्थ्य बनाए रखने और खेत को हरा-भरा रखने की सही सिंचाई तकनीकें देना है।">Welcome to the Kisaan Sathi Irrigation Support Center. We understand that timely and efficient watering is the foundation of a successful crop. Our goal is to equip you with the right irrigation techniques to conserve water, maintain optimal soil health, and help your fields thrive.</p>
@@ -187,8 +195,9 @@
       });
       setLanguage(isHindi);
     </script>
-    <script src="theme.js?v=2"></script>
-    <script src="language-manager.js?v=2"></script>
-    <script src="agri-assistant.js?v=3"></script>
+    <script src="theme.js?v=3"></script>
+    <script src="language-manager.js?v=3"></script>
+    <script src="agri-assistant.js?v=4"></script>
+    <script src="motion.js?v=1"></script>
   </body>
 </html>

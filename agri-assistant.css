@@ -188,6 +188,135 @@
   color: #7b2f1e;
 }
 
+.agri-assistant-message-body {
+  display: grid;
+  gap: 6px;
+}
+
+.agri-assistant-message-body p {
+  margin: 0;
+}
+
+.agri-assistant-message-body ul,
+.agri-assistant-message-body ol {
+  margin: 2px 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.agri-assistant-timestamp {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  opacity: 0.65;
+}
+
+.agri-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+}
+
+.agri-typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2d7a4f;
+  animation: agriTypingBounce 1.2s infinite ease-in-out;
+}
+
+.agri-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.agri-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.agri-typing-label {
+  margin-left: 4px;
+  font-size: 0.82rem;
+  opacity: 0.78;
+}
+
+@keyframes agriTypingBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+:root[data-theme="dark"] .agri-typing-dot {
+  background: #62c587;
+}
+
+/* Sticky mobile quick-action bar */
+.agri-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .agri-mobile-bar {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    z-index: 9990;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid rgba(18, 60, 46, 0.14);
+    border-radius: 18px;
+    background: rgba(255, 253, 247, 0.94);
+    box-shadow: 0 14px 36px rgba(18, 45, 31, 0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .agri-mobile-bar a,
+  .agri-mobile-bar button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .agri-mobile-bar .mob-call {
+    background: #ebf3e8;
+    color: #123c2e;
+  }
+
+  .agri-mobile-bar .mob-ai {
+    background: linear-gradient(135deg, #2d7a4f, #123c2e);
+    color: #fff;
+  }
+
+  .agri-mobile-bar .mob-wa {
+    background: linear-gradient(135deg, #f3cd67, #d9a02e);
+    color: #163727;
+  }
+
+  :root[data-theme="dark"] .agri-mobile-bar {
+    border-color: rgba(214, 242, 226, 0.18);
+    background: rgba(20, 34, 27, 0.94);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  :root[data-theme="dark"] .agri-mobile-bar .mob-call {
+    background: #21362c;
+    color: #e2f5ea;
+  }
+}
+
 .agri-assistant-welcome {
   margin: 0 0 14px;
   color: #637267;
@@ -268,14 +397,14 @@
 }
 
 :root[data-theme="dark"] .agri-assistant-panel {
-  border-color: rgba(214, 242, 226, 0.15);
-  background: #18251d;
+  border-color: rgba(214, 242, 226, 0.16);
+  background: #14221b;
   color: #e7eee9;
 }
 
 :root[data-theme="dark"] .agri-assistant-message {
-  border-color: rgba(214, 242, 226, 0.1);
-  background: #24372b;
+  border-color: rgba(214, 242, 226, 0.12);
+  background: #1b2b23;
   color: #e7eee9;
 }
 
@@ -298,7 +427,7 @@
 
 :root[data-theme="dark"] .agri-assistant-welcome,
 :root[data-theme="dark"] .agri-assistant-disclaimer {
-  background: #18251d;
+  background: #14221b;
   color: #b4c1b9;
 }
 
@@ -391,7 +520,9 @@
   .agri-assistant-launcher,
   .agri-assistant-call,
   .agri-assistant-panel,
-  .agri-assistant-message {
+  .agri-assistant-message,
+  .agri-typing-dot {
+    animation: none;
     scroll-behavior: auto;
     transition-duration: 0.01ms;
   }

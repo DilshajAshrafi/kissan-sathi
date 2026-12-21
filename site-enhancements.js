@@ -259,17 +259,38 @@
     const min = Math.min(...temperatures);
     const max = Math.max(...temperatures);
     const spread = Math.max(max - min, 1);
-    const points = temperatures.map((value, index) => `${index * 86 + 43},${145 - ((value - min) / spread) * 105}`).join(' ');
-    const labels = temperatures.map((value, index) => {
-      const hour = formatWeatherTime(data.hourly.time[startIndex + index], document.documentElement.lang, { hour: 'numeric' });
-      return `<text x="${index * 86 + 43}" y="174" text-anchor="middle">${hour}</text>`;
-    }).join('');
-    const bars = rainfall.map((rain, index) => {
-      const height = Math.min(rain * 18, 100);
-      return `<rect class="rain-bar" x="${index * 86 + 28}" y="${145 - height}" width="30" height="${height}" rx="5"><title>${rain} mm ${copy.rain.toLowerCase()}</title></rect>`;
+    const chartPoints = temperatures.map((value, index) => ({
+      x: index * 86 + 43,
+      y: 145 - ((value - min) / spread) * 105,
+      value,
+      rain: rainfall[index],
+      hour: formatWeatherTime(data.hourly.time[startIndex + index], document.documentElement.lang, { hour: 'numeric' }),
+    }));
+    const points = chartPoints.map((p) => `${p.x},${p.y}`).join(' ');
+    const areaPath = chartPoints.length
+      ? `M${chartPoints[0].x},145 ${chartPoints.map((p) => `L${p.x},${p.y}`).join(' ')} L${chartPoints[chartPoints.length - 1].x},145 Z`
+      : '';
+    const labels = chartPoints.map((p) => `<text x="${p.x}" y="174" text-anchor="middle">${p.hour}</text>`).join('');
+    const bars = chartPoints.map((p) => {
+      const height = Math.min(p.rain * 18, 100);
+      return `<rect class="rain-bar" x="${p.x - 15}" y="${145 - height}" width="30" height="${height}" rx="5"><title>${p.rain} mm ${copy.rain.toLowerCase()}</title></rect>`;
     }).join('');
     const chart = document.querySelector('#weather-chart');
-    chart.innerHTML = `<svg viewBox="0 0 728 185" role="img" aria-label="${copy.temperature} line and ${copy.rainfall.toLowerCase()} bar graph"><line class="chart-axis" x1="18" y1="145" x2="710" y2="145"></line>${bars}<polyline class="temp-line" points="${points}"></polyline>${temperatures.map((value, index) => `<circle class="temp-point" cx="${index * 86 + 43}" cy="${145 - ((value - min) / spread) * 105}" r="4"><title>${formatTemperature(value)}</title></circle>`).join('')}${labels}</svg><div class="weather-legend"><span><i class="legend-temperature"></i>${copy.temperature}</span><span><i class="legend-rain"></i>${copy.rainfall}</span></div>`;
+    const chartTitleText = document.documentElement.lang === 'hi' ? '8 घंटे का तापमान और बारिश' : '8-hour temperature & rain';
+    const chartHintText = document.documentElement.lang === 'hi' ? 'विवरण देखने के लिए किसी बिंदु पर टैप करें' : 'Hover or tap a point to inspect';
+    chart.innerHTML = `<div class="weather-chart-head"><span class="weather-chart-title">${chartTitleText}</span><span class="weather-chart-readout" id="weather-chart-readout">${chartHintText}</span></div><svg viewBox="0 0 728 185" role="img" aria-label="${copy.temperature} area and ${copy.rainfall.toLowerCase()} bar graph"><defs><linearGradient id="ksTempAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d58b32" stop-opacity="0.36"/><stop offset="100%" stop-color="#d58b32" stop-opacity="0.02"/></linearGradient></defs><line class="chart-axis" x1="18" y1="145" x2="710" y2="145"></line>${bars}<path class="temp-area" d="${areaPath}" fill="url(#ksTempAreaGrad)"></path><polyline class="temp-line" points="${points}"></polyline>${chartPoints.map((p, index) => `<circle class="temp-point" data-point-index="${index}" cx="${p.x}" cy="${p.y}" r="5"><title>${p.hour}: ${formatTemperature(p.value)} · ${p.rain} mm</title></circle>`).join('')}${labels}</svg><div class="weather-legend"><span><i class="legend-temperature"></i>${copy.temperature}</span><span><i class="legend-rain"></i>${copy.rainfall}</span></div>`;
+    const readout = chart.querySelector('#weather-chart-readout');
+    chart.querySelectorAll('.temp-point').forEach((circle) => {
+      const idx = Number(circle.dataset.pointIndex);
+      const pt = chartPoints[idx];
+      if (!pt || !readout) return;
+      const show = () => {
+        readout.textContent = `${pt.hour}: ${formatTemperature(pt.value)} · ${copy.rain}: ${pt.rain} mm`;
+      };
+      circle.addEventListener('mouseenter', show);
+      circle.addEventListener('click', show);
+      circle.addEventListener('mouseleave', () => { readout.textContent = chartHintText; });
+    });
 
     const days = daily.time.map((date, index) => {
       const day = document.createElement('article');
@@ -304,13 +325,14 @@
     const heavyRainDay = rainDay >= 0 ? rainDay : firstIndex(daily.precipitation_sum, (value) => value >= 50);
     const stormDay = firstIndex(daily.weather_code, (code) => code >= 95);
     const windDay = firstIndex(daily.wind_speed_10m_max, (value) => value >= 40);
-    if (heatDay >= 0) alerts.push(`${copy.heatAlert} (${alertDate(heatDay)})`);
-    if (frostDay >= 0) alerts.push(`${copy.frostAlert} (${alertDate(frostDay)})`);
-    if (heavyRainDay >= 0 || stormDay >= 0) alerts.push(`${copy.rainAlert} (${alertDate(heavyRainDay >= 0 ? heavyRainDay : stormDay)})`);
-    if (windDay >= 0) alerts.push(`${copy.windAlert} (${alertDate(windDay)})`);
-    if (!alerts.length) alerts.push(copy.noAlerts);
-    weatherAlertList.replaceChildren(...alerts.map((message) => {
+    if (heatDay >= 0) alerts.push({ level: 'heat', message: `${copy.heatAlert} (${alertDate(heatDay)})` });
+    if (frostDay >= 0) alerts.push({ level: 'frost', message: `${copy.frostAlert} (${alertDate(frostDay)})` });
+    if (heavyRainDay >= 0 || stormDay >= 0) alerts.push({ level: 'rain', message: `${copy.rainAlert} (${alertDate(heavyRainDay >= 0 ? heavyRainDay : stormDay)})` });
+    if (windDay >= 0) alerts.push({ level: 'wind', message: `${copy.windAlert} (${alertDate(windDay)})` });
+    if (!alerts.length) alerts.push({ level: 'ok', message: copy.noAlerts });
+    weatherAlertList.replaceChildren(...alerts.map(({ level, message }) => {
       const item = document.createElement('li');
+      item.dataset.level = level;
       item.textContent = message;
       return item;
     }));

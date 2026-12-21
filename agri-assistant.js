@@ -154,11 +154,123 @@
   }
   document.body.append(panel);
 
+  // Sticky mobile quick-action bar (Call · Ask AI · WhatsApp)
+  const mobileBar = document.createElement('nav');
+  mobileBar.className = 'agri-mobile-bar';
+  mobileBar.setAttribute('aria-label', 'Quick support actions');
+  const mobCall = document.createElement('a');
+  mobCall.className = 'mob-call';
+  mobCall.href = 'tel:+918081392456';
+  mobCall.textContent = language() === 'hi' ? 'कॉल करें' : 'Call';
+  const mobAi = document.createElement('button');
+  mobAi.className = 'mob-ai';
+  mobAi.type = 'button';
+  mobAi.textContent = language() === 'hi' ? 'AI से पूछें' : 'Ask AI';
+  const mobWa = document.createElement('a');
+  mobWa.className = 'mob-wa';
+  mobWa.href = 'https://wa.me/918081392456?text=' + encodeURIComponent('Hello Kisaan Sathi, I need farming support.');
+  mobWa.target = '_blank';
+  mobWa.rel = 'noopener';
+  mobWa.textContent = 'WhatsApp';
+  mobileBar.append(mobCall, mobAi, mobWa);
+  document.body.append(mobileBar);
+  mobAi.addEventListener('click', () => setOpen(panel.hidden));
+
+  function formatTimestamp() {
+    try {
+      return new Intl.DateTimeFormat(language(), { hour: 'numeric', minute: '2-digit' }).format(new Date());
+    } catch {
+      return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+  }
+
+  function appendInlineMarkdown(target, textLine) {
+    const parts = textLine.split(/(\*\*[^*]+\*\*)/g);
+    parts.forEach((part) => {
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        const strong = document.createElement('strong');
+        strong.textContent = part.slice(2, -2);
+        target.append(strong);
+      } else if (part) {
+        target.append(document.createTextNode(part));
+      }
+    });
+  }
+
+  function setFormattedMessageContent(container, rawText) {
+    const body = element('div', 'agri-assistant-message-body');
+    const lines = String(rawText).replace(/\r\n/g, '\n').split('\n');
+    let listEl = null;
+    let listType = null;
+
+    const flushList = () => {
+      if (listEl) {
+        body.append(listEl);
+        listEl = null;
+        listType = null;
+      }
+    };
+
+    lines.forEach((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) {
+        flushList();
+        return;
+      }
+      const bulletMatch = /^[-*•]\s+(.*)$/.exec(trimmed);
+      const numberedMatch = /^\d+\.\s+(.*)$/.exec(trimmed);
+      if (bulletMatch) {
+        if (listType !== 'ul') {
+          flushList();
+          listEl = document.createElement('ul');
+          listType = 'ul';
+        }
+        const li = document.createElement('li');
+        appendInlineMarkdown(li, bulletMatch[1]);
+        listEl.append(li);
+      } else if (numberedMatch) {
+        if (listType !== 'ol') {
+          flushList();
+          listEl = document.createElement('ol');
+          listType = 'ol';
+        }
+        const li = document.createElement('li');
+        appendInlineMarkdown(li, numberedMatch[1]);
+        listEl.append(li);
+      } else {
+        flushList();
+        const p = document.createElement('p');
+        appendInlineMarkdown(p, trimmed);
+        body.append(p);
+      }
+    });
+    flushList();
+
+    const ts = element('span', 'agri-assistant-timestamp', formatTimestamp());
+    container.replaceChildren(body, ts);
+  }
+
   function addMessage(role, content, isError = false) {
-    const message = element('div', 'agri-assistant-message', content);
+    const message = element('div', 'agri-assistant-message');
     message.dataset.role = role;
     if (isError) {
       message.dataset.error = 'true';
+    }
+    if (role === 'assistant' && !isError && content === text('sending')) {
+      const typing = element('span', 'agri-typing');
+      typing.append(
+        element('span', 'agri-typing-dot'),
+        element('span', 'agri-typing-dot'),
+        element('span', 'agri-typing-dot'),
+        element('span', 'agri-typing-label', text('sending'))
+      );
+      message.append(typing);
+    } else if (role === 'assistant' && !isError) {
+      setFormattedMessageContent(message, content);
+    } else {
+      const p = element('div', '', content);
+      const ts = element('span', 'agri-assistant-timestamp', formatTimestamp());
+      message.append(p, ts);
     }
     messagesContainer.append(message);
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
@@ -186,6 +298,8 @@
     launcherLabel.textContent = text('launcher');
     callLink.textContent = text('callNow');
     helpSummary.textContent = text('help');
+    mobCall.textContent = language() === 'hi' ? 'कॉल करें' : 'Call';
+    mobAi.textContent = language() === 'hi' ? 'AI से पूछें' : 'Ask AI';
     launcher.setAttribute('aria-label', text('open'));
     closeButton.setAttribute('aria-label', text('close'));
     panel.setAttribute('aria-label', text('title'));
@@ -294,7 +408,7 @@
         throw new Error(text('requestError'));
       }
 
-      pendingMessage.textContent = result.answer;
+      setFormattedMessageContent(pendingMessage, result.answer);
       conversation.push({ role: 'assistant', content: result.answer });
       if (conversation.length > 10) {
         conversation.splice(0, conversation.length - 10);

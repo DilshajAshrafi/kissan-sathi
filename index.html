@@ -9,9 +9,10 @@
       name="description"
       content="Kisaan Sathi provides farming guidance, crop health support, irrigation advice, government scheme assistance, and emergency agricultural help."
     />
-    <link rel="stylesheet" href="theme.css?v=3" />
-    <link rel="stylesheet" href="agri-assistant.css?v=2" />
-    <link rel="stylesheet" href="site-enhancements.css?v=11" />
+    <link rel="stylesheet" href="theme.css?v=4" />
+    <link rel="stylesheet" href="agri-assistant.css?v=3" />
+    <link rel="stylesheet" href="site-enhancements.css?v=12" />
+    <link rel="stylesheet" href="motion.css?v=1" />
     <script>
       const savedTheme = localStorage.getItem('kisaanSathiTheme');
       if (savedTheme === 'dark') {
@@ -1457,6 +1458,266 @@
         backdrop-filter: blur(12px);
       }
 
+      .hero-stat-strip {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 44px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(18, 60, 46, 0.12);
+      }
+
+      .hero-stat-strip div strong {
+        display: block;
+        color: var(--green-900);
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+
+      .hero-stat-strip div span {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      /* Soft alternating section bands */
+      .homepage-redesign #group-members {
+        background: rgba(235, 243, 232, 0.85);
+        border-top: 1px solid rgba(18, 60, 46, 0.08);
+        border-bottom: 1px solid rgba(18, 60, 46, 0.08);
+      }
+
+      /* Clean solid team cards (no Unsplash overlay, preserves all member .jpeg photos) */
+      .homepage-redesign .member-card {
+        background: #ffffff;
+        background-image: none !important;
+        border: 1px solid rgba(18, 60, 46, 0.1);
+        border-radius: 26px;
+        box-shadow: 0 14px 34px rgba(32, 60, 41, 0.08);
+      }
+
+      .homepage-redesign .member-card::before {
+        display: none;
+      }
+
+      /* 2-column Contact section */
+      .homepage-redesign .contact-grid {
+        grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .contact-info-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+        padding: clamp(26px, 4vw, 36px);
+        border-radius: 28px;
+        background: linear-gradient(150deg, #123c2e, #2d7a4f);
+        color: #f4f8f5;
+        box-shadow: 0 22px 50px rgba(18, 60, 46, 0.18);
+      }
+
+      .contact-info-panel h3 {
+        margin: 10px 0 10px;
+        color: #ffffff;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+        line-height: 1.2;
+      }
+
+      .contact-info-panel > div > p {
+        margin: 0;
+        color: rgba(244, 248, 245, 0.85);
+      }
+
+      .contact-info-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.15);
+        color: #f4f8f5;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .contact-info-cards {
+        display: grid;
+        gap: 12px;
+      }
+
+      .contact-info-tile {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.11);
+      }
+
+      .contact-info-tile small {
+        display: block;
+        color: rgba(244, 248, 245, 0.75);
+        font-size: 0.78rem;
+      }
+
+      .contact-info-tile a {
+        display: inline-block;
+        margin-top: 3px;
+        color: #ffffff;
+        font-size: 1.02rem;
+        font-weight: 800;
+      }
+
+      .contact-info-tile a.info-wa-link {
+        color: #f5ce67;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .contact-info-tile ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
+        color: rgba(244, 248, 245, 0.88);
+        font-size: 0.88rem;
+      }
+
+      /* Interactive Dropzone */
+      .media-dropzone {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 20px 16px;
+        border: 2px dashed rgba(45, 122, 79, 0.45);
+        border-radius: 18px;
+        background: rgba(235, 243, 232, 0.65);
+        color: var(--green-900);
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .media-dropzone:hover,
+      .media-dropzone.is-dragover {
+        border-color: var(--green-700);
+        background: rgba(235, 243, 232, 1);
+      }
+
+      .media-dropzone input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+
+      .media-dropzone-title {
+        font-weight: 700;
+        font-size: 0.94rem;
+      }
+
+      .media-dropzone-hint {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .media-preview {
+        display: none;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--green-100);
+        border: 1px solid rgba(18, 60, 46, 0.12);
+      }
+
+      .media-preview.is-visible {
+        display: flex;
+      }
+
+      .media-preview img {
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex: 0 0 auto;
+      }
+
+      .media-preview-meta {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .media-preview-meta strong {
+        display: block;
+        color: var(--green-900);
+        font-size: 0.88rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .media-preview-meta span {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .media-remove-btn {
+        border: 1px solid rgba(163, 51, 37, 0.35);
+        border-radius: 10px;
+        padding: 6px 10px;
+        background: transparent;
+        color: #9c342a;
+        font: inherit;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      :root[data-theme="dark"] .hero-stat-strip {
+        border-top-color: rgba(214, 242, 226, 0.14);
+      }
+
+      :root[data-theme="dark"] .homepage-redesign #group-members {
+        background: #14221b;
+        border-color: rgba(214, 242, 226, 0.08);
+      }
+
+      :root[data-theme="dark"] .homepage-redesign .member-card {
+        background: #1b2b23;
+        border-color: rgba(214, 242, 226, 0.14);
+      }
+
+      :root[data-theme="dark"] .media-dropzone {
+        background: #21362c;
+        border-color: rgba(98, 197, 135, 0.45);
+        color: #d6f2e2;
+      }
+
+      :root[data-theme="dark"] .media-remove-btn {
+        color: #ffb7a8;
+        border-color: rgba(255, 183, 168, 0.35);
+      }
+
+      @media (max-width: 900px) {
+        .homepage-redesign .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero-stat-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          margin-top: 28px;
+        }
+        body.homepage-redesign {
+          padding-bottom: 78px;
+        }
+      }
+
       .homepage-redesign .hero-visual {
         border-radius: 26px;
       }
@@ -1759,10 +2020,28 @@
                 alt="Farmer working in a green field"
               />
             </div>
-            <div class="floating-card">
+            <div class="floating-card" style="backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
               <strong>100%</strong>
               <span>of farmers report better field decisions after guidance</span>
             </div>
+          </div>
+        </div>
+        <div class="container hero-stat-strip" aria-label="Platform highlights">
+          <div>
+            <strong>23 Languages</strong>
+            <span>Including RTL support</span>
+          </div>
+          <div>
+            <strong>24/7 Helpline</strong>
+            <span>Call &amp; WhatsApp ready</span>
+          </div>
+          <div>
+            <strong>7-Day Weather</strong>
+            <span>Auto farm risk alerts</span>
+          </div>
+          <div>
+            <strong>Offline Ready</strong>
+            <span>Web app + Android APK</span>
           </div>
         </div>
       </section>
@@ -1941,6 +2220,31 @@
 
       <section class="section" id="contact">
         <div class="container contact-grid">
+          <aside class="contact-info-panel" aria-label="Helpline details">
+            <div>
+              <span class="contact-info-badge">24/7 Farmer Support</span>
+              <h3>Talk directly with our farming support team.</h3>
+              <p>Share your crop, district, and clear leaf or soil photos so our advisors can respond faster with practical next steps.</p>
+            </div>
+            <div class="contact-info-cards">
+              <div class="contact-info-tile">
+                <small>Helpline</small>
+                <a href="tel:+918081392456">+91 80813 92456</a>
+              </div>
+              <div class="contact-info-tile">
+                <small>WhatsApp Support</small>
+                <a class="info-wa-link" href="https://wa.me/918081392456?text=Hello%20Kisaan%20Sathi%2C%20I%20need%20farming%20support." target="_blank" rel="noopener">Message us on WhatsApp →</a>
+              </div>
+              <div class="contact-info-tile">
+                <small>Include for faster help</small>
+                <ul>
+                  <li>Crop name and growth stage</li>
+                  <li>Village, district, and recent weather</li>
+                  <li>Close-up and whole-plant photo</li>
+                </ul>
+              </div>
+            </div>
+          </aside>
           <div class="contact-card">
             <h3>Request support</h3>
             <form class="contact-form" id="support-form" action="https://formsubmit.co/group11idt@outlook.com" method="POST" enctype="multipart/form-data" target="formsubmit-frame">
@@ -1959,7 +2263,19 @@
               <label for="support-message">Describe your farming issue</label>
               <textarea id="support-message" name="message" placeholder="Describe your farming issue" required></textarea>
               <label for="problem-media">Upload a photo or video of the problem (max 5 MB)</label>
-              <input id="problem-media" type="file" name="attachment" accept="image/*,video/*" aria-label="Upload a photo or video of the problem" />
+              <div class="media-dropzone" id="media-dropzone">
+                <input id="problem-media" type="file" name="attachment" accept="image/*,video/*" aria-label="Upload a photo or video of the problem" />
+                <span class="media-dropzone-title" id="dropzone-title">Tap or drag a photo / video here</span>
+                <span class="media-dropzone-hint">JPG, PNG, or MP4 · up to 5 MB</span>
+              </div>
+              <div class="media-preview" id="media-preview">
+                <img id="media-preview-img" alt="Selected crop photo preview" />
+                <div class="media-preview-meta">
+                  <strong id="media-preview-name"></strong>
+                  <span id="media-preview-size"></span>
+                </div>
+                <button class="media-remove-btn" id="media-remove-btn" type="button">Remove</button>
+              </div>
               <div class="form-error-message" id="form-error-message" role="alert"></div>
               <button class="btn btn-primary" id="support-submit" type="submit" formmethod="POST" formenctype="multipart/form-data">Send Request</button>
             </form>
@@ -1970,13 +2286,6 @@
           </div>
         </div>
       </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>© <span id="year"></span> Kisaan Sathi. All rights reserved to Dilshaj Ashrafi.</div>
-        <div>Hardworking Team Member</div>
-      </div>
 
       <section class="section" id="group-members">
         <div class="container">
@@ -2020,11 +2329,16 @@
               <p>Agricultural Researcher</p>
               <a class="member-phone" href="tel:+919341055203">+919341055203</a>
             </article>
-
-
           </div>
         </div>
       </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© <span id="year"></span> Kisaan Sathi. All rights reserved to Dilshaj Ashrafi.</div>
+        <div>Hardworking Team Member</div>
+      </div>
 
       <p class="closing-message">Thank You For Visiting Our Website Project</p>
     </footer>
@@ -2123,14 +2437,7 @@
         });
       }
 
-      const heroCopy = document.querySelector('.hero-copy');
-      if (heroCopy && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
-        document.addEventListener('pointermove', (event) => {
-          const x = (event.clientX / window.innerWidth - 0.5) * 12;
-          const y = (event.clientY / window.innerHeight - 0.5) * 12;
-          heroCopy.style.transform = `translate3d(${x * 0.6}px, ${y * 0.8}px, 0)`;
-        });
-      }
+      // Removed jittery pointermove parallax on heroCopy for steadier reading experience.
 
       const hindiTranslations = {
         'Home': 'होम',
@@ -2219,6 +2526,26 @@
         'Your form has been submitted. Kindly wait for our team to respond.': 'आपका फॉर्म जमा हो गया है। कृपया हमारी टीम के जवाब की प्रतीक्षा करें।',
         'Kisaan Sathi. All rights reserved to Dilshaj Ashrafi.': 'किसान साथी। सर्वाधिकार दिलशाज अशरफी के पास सुरक्षित हैं।',
         'All rights reserved.': 'सर्वाधिकार सुरक्षित।',
+        '23 Languages': '23 भाषाएँ',
+        'Including RTL support': 'RTL भाषा समर्थन सहित',
+        'Call & WhatsApp ready': 'कॉल और व्हाट्सऐप उपलब्ध',
+        '7-Day Weather': '7-दिन का मौसम',
+        'Auto farm risk alerts': 'स्वचालित खेत चेतावनी',
+        'Offline Ready': 'ऑफ़लाइन उपलब्ध',
+        'Web app + Android APK': 'वेब ऐप + एंड्रॉइड APK',
+        '24/7 Farmer Support': '24/7 किसान सहायता',
+        'Talk directly with our farming support team.': 'हमारी कृषि सहायता टीम से सीधे बात करें।',
+        'Share your crop, district, and clear leaf or soil photos so our advisors can respond faster with practical next steps.': 'अपनी फसल, जिला और पत्तियों या मिट्टी की साफ तस्वीरें साझा करें ताकि हमारे सलाहकार जल्दी उपयोगी समाधान दे सकें।',
+        'Helpline': 'हेल्पलाइन',
+        'WhatsApp Support': 'व्हाट्सऐप सहायता',
+        'Message us on WhatsApp →': 'व्हाट्सऐप पर संदेश भेजें →',
+        'Include for faster help': 'तेज़ सहायता के लिए लिखें',
+        'Crop name and growth stage': 'फसल का नाम और अवस्था',
+        'Village, district, and recent weather': 'गांव, जिला और हाल का मौसम',
+        'Close-up and whole-plant photo': 'नज़दीकी और पूरे पौधे की फोटो',
+        'Tap or drag a photo / video here': 'यहाँ फोटो या वीडियो चुनें / खींचकर छोड़ें',
+        'JPG, PNG, or MP4 · up to 5 MB': 'JPG, PNG या MP4 · अधिकतम 5 MB',
+        'Remove': 'हटाएं',
         'Thank You For Visiting Our Website Project': 'हमारी वेबसाइट परियोजना पर आने के लिए धन्यवाद',
       };
 
@@ -2407,6 +2734,55 @@
       const fileInput = document.getElementById('problem-media');
       const formError = document.getElementById('form-error-message');
       const maxAttachmentBytes = 5 * 1024 * 1024;
+      const mediaDropzone = document.getElementById('media-dropzone');
+      const mediaPreview = document.getElementById('media-preview');
+      const mediaPreviewImg = document.getElementById('media-preview-img');
+      const mediaPreviewName = document.getElementById('media-preview-name');
+      const mediaPreviewSize = document.getElementById('media-preview-size');
+      const mediaRemoveBtn = document.getElementById('media-remove-btn');
+      let previewObjectUrl;
+      const updateMediaPreview = () => {
+        if (previewObjectUrl) {
+          URL.revokeObjectURL(previewObjectUrl);
+          previewObjectUrl = undefined;
+        }
+        const selectedFile = fileInput?.files?.[0];
+        if (!selectedFile || !mediaPreview) {
+          mediaPreview?.classList.remove('is-visible');
+          return;
+        }
+        mediaPreviewName.textContent = selectedFile.name;
+        const sizeLabel = selectedFile.size >= 1024 * 1024
+          ? `${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB`
+          : `${Math.max(1, Math.round(selectedFile.size / 1024))} KB`;
+        mediaPreviewSize.textContent = `${sizeLabel}${selectedFile.size > maxAttachmentBytes ? ' · Too large (max 5 MB)' : ' · Ready to upload'}`;
+        if (selectedFile.type.startsWith('image/')) {
+          previewObjectUrl = URL.createObjectURL(selectedFile);
+          mediaPreviewImg.src = previewObjectUrl;
+          mediaPreviewImg.style.display = 'block';
+        } else {
+          mediaPreviewImg.style.display = 'none';
+        }
+        mediaPreview.classList.add('is-visible');
+      };
+      fileInput?.addEventListener('change', updateMediaPreview);
+      mediaRemoveBtn?.addEventListener('click', () => {
+        if (fileInput) fileInput.value = '';
+        updateMediaPreview();
+        if (formError) {
+          formError.style.display = 'none';
+          formError.textContent = '';
+        }
+      });
+      if (mediaDropzone) {
+        ['dragenter', 'dragover'].forEach((evt) =>
+          mediaDropzone.addEventListener(evt, () => mediaDropzone.classList.add('is-dragover'))
+        );
+        ['dragleave', 'drop'].forEach((evt) =>
+          mediaDropzone.addEventListener(evt, () => mediaDropzone.classList.remove('is-dragover'))
+        );
+      }
+
       if (supportForm && formFrame) {
         let submissionPending = false;
         let submissionTimer;
@@ -2474,9 +2850,10 @@
         });
       }
     </script>
-    <script src="theme.js?v=2"></script>
-    <script src="language-manager.js?v=2"></script>
-    <script src="agri-assistant.js?v=3"></script>
-    <script src="site-enhancements.js?v=24"></script>
+    <script src="theme.js?v=3"></script>
+    <script src="language-manager.js?v=3"></script>
+    <script src="agri-assistant.js?v=4"></script>
+    <script src="site-enhancements.js?v=25"></script>
+    <script src="motion.js?v=1"></script>
   </body>
 </html>

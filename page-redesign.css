@@ -19,14 +19,97 @@ body.support-page-redesign {
 
 .support-page-redesign .page-card,
 .support-page-redesign .guide-card {
-  width: min(900px, 100%);
+  width: min(920px, 100%);
   padding: clamp(24px, 5vw, 56px);
   border: 1px solid rgba(32, 74, 49, 0.1);
   border-radius: 32px;
   background:
     radial-gradient(circle at 100% 0, rgba(215, 166, 74, 0.1), transparent 30%),
-    rgba(255, 253, 247, 0.96);
+    rgba(255, 253, 247, 0.97);
   box-shadow: 0 24px 70px rgba(32, 60, 41, 0.12);
+}
+
+.page-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: -6px 0 20px;
+  padding: 10px 14px;
+  border: 1px solid rgba(18, 60, 46, 0.1);
+  border-radius: 14px;
+  background: rgba(235, 243, 232, 0.8);
+  color: var(--muted, #586a5e);
+  font-size: 0.85rem;
+}
+
+.page-breadcrumb a {
+  color: var(--green-900, #123c2e);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.page-breadcrumb-sep {
+  opacity: 0.55;
+}
+
+.page-breadcrumb-current {
+  color: var(--green-800, #1b5941);
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .page-breadcrumb {
+  border-color: rgba(214, 242, 226, 0.14);
+  background: #21362c;
+  color: #9eb2a6;
+}
+
+:root[data-theme="dark"] .page-breadcrumb a,
+:root[data-theme="dark"] .page-breadcrumb-current {
+  color: #d6f2e2;
+}
+
+.consultation-details summary,
+.soil-care-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+}
+
+.consultation-details summary::-webkit-details-marker,
+.soil-care-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.consultation-details summary::after,
+.soil-care-details summary::after {
+  content: "▾";
+  font-size: 0.9rem;
+  opacity: 0.7;
+  transition: transform 0.22s ease;
+}
+
+.consultation-details[open] summary::after,
+.soil-care-details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.consultation-details[open],
+.soil-care-details[open] {
+  box-shadow: 0 10px 24px rgba(18, 60, 46, 0.08);
+}
+
+@media (max-width: 640px) {
+  body.support-page-redesign,
+  body.success-page-redesign {
+    padding-bottom: 88px;
+  }
 }
 
 .support-page-redesign .toolbar,
@@ -142,10 +225,10 @@ body.support-page-redesign {
 
 :root[data-theme="dark"] .support-page-redesign .page-card,
 :root[data-theme="dark"] .support-page-redesign .guide-card {
-  border-color: rgba(214, 242, 226, 0.12);
+  border-color: rgba(214, 242, 226, 0.14);
   background:
     radial-gradient(circle at 100% 0, rgba(215, 166, 74, 0.08), transparent 30%),
-    rgba(30, 43, 35, 0.97);
+    #1b2b23;
 }
 
 :root[data-theme="dark"] .support-page-redesign .icon,
