@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kisaan-sathi-v32';
+const CACHE_NAME = 'kisaan-sathi-v33';
 const APP_SHELL = [
   './',
   './index.html',
