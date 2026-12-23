@@ -1,0 +1,24 @@
+{
+  "name": "Kisaan Sathi",
+  "short_name": "Kisaan Sathi",
+  "description": "Smart farming guidance, live weather, irrigation calculator, pest care, government schemes, and AI assistant in 23 languages.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b3b2a",
+  "theme_color": "#124d39",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "kisaan-sathi-icon.jpeg",
+      "sizes": "768x768",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

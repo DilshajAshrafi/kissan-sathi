@@ -80,7 +80,40 @@
       .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
       .download-button, .home-link { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 21px; border-radius: 999px; font: inherit; font-weight: 800; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
       .download-button { background: linear-gradient(135deg, #b7790f, #965c08); color: #fff; box-shadow: 0 12px 24px rgba(112, 66, 20, .3); }
+      .download-button.lite-button { background: linear-gradient(135deg, #2b6cb0, #1e4e8c); box-shadow: 0 12px 24px rgba(30, 78, 140, .26); }
       .download-button.windows-button { background: linear-gradient(135deg, #2d8b5f, #124d39); box-shadow: 0 12px 24px rgba(18, 77, 57, .26); }
+      .download-button.linux-button { background: linear-gradient(135deg, #c05621, #9c4221); box-shadow: 0 12px 24px rgba(156, 66, 33, .26); }
+      .platform-group-title { margin: 28px 0 12px; font-size: .9rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green-700); }
+      .platform-grid-1 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      .platform-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .platform-card { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid rgba(18, 77, 57, .12); border-radius: 22px; background: rgba(255, 255, 255, .86); box-shadow: 0 14px 36px rgba(11, 59, 42, .08); }
+      .platform-card-head { display: flex; align-items: center; gap: 12px; }
+      .platform-badge { display: inline-flex; width: 46px; height: 46px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 14px; background: var(--green-100); font-size: 1.4rem; }
+      .platform-card h3 { margin: 0; font-size: 1.18rem; }
+      .platform-meta { margin: 2px 0 0; font-size: .82rem; font-weight: 700; color: var(--muted); }
+      .platform-card > p { margin: 0; font-size: .92rem; color: var(--muted); }
+      .platform-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
+      .platform-actions .download-button { min-height: 44px; padding: 10px 16px; font-size: .88rem; }
+      .platform-tip { margin: 0; font-size: .79rem; color: var(--muted); }
+      .install-panel.install-tabs-wrap { grid-template-columns: 1fr; gap: 18px; }
+      .install-header-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+      .install-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+      .install-tab { min-height: 40px; padding: 8px 15px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px; background: rgba(255, 255, 255, .08); color: #e4f2e8; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .15s ease; }
+      .install-tab:hover { background: rgba(255, 255, 255, .16); transform: translateY(-1px); }
+      .install-tab[aria-selected="true"] { border-color: var(--gold-500); background: var(--gold-500); color: #173b2c; }
+      .install-guide-panel { display: none; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .14); }
+      .install-guide-panel.active { display: grid; grid-template-columns: .72fr 1.28fr; gap: 24px; align-items: start; }
+      .install-guide-summary h3 { margin: 0 0 6px; color: #f6d57c; font-size: 1.18rem; }
+      .install-guide-summary p { margin: 0 0 10px; font-size: .92rem; color: #cfe2d5; }
+      .install-tip-box { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .08); border-left: 3px solid var(--gold-500); font-size: .84rem; color: #eef7f0; }
+      .cmd-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: rgba(0, 0, 0, .32); }
+      .cmd-box code { color: #fae39f; font-family: Consolas, "Courier New", monospace; font-size: .82rem; word-break: break-all; }
+      .copy-cmd-btn { margin-left: auto; padding: 5px 11px; border: 1px solid rgba(250, 227, 159, .55); border-radius: 999px; background: transparent; color: #fae39f; font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer; }
+      .copy-cmd-btn:hover { background: rgba(250, 227, 159, .18); }
+      @media (max-width: 720px) { .install-guide-panel.active { grid-template-columns: 1fr; gap: 16px; } }
+      :root[data-theme="dark"] .platform-card { border-color: rgba(214, 242, 226, .14); background: rgba(26, 39, 31, .95); }
+      :root[data-theme="dark"] .platform-group-title { color: #a8dbbc; }
+      @media (max-width: 680px) { .platform-grid-2 { grid-template-columns: 1fr; } }
       .home-link { border: 1px solid rgba(18, 77, 57, .18); color: var(--green-800); }
       .download-button:hover, .home-link:hover { transform: translateY(-2px); }
       .download-button:focus-visible, .home-link:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; }
@@ -163,25 +196,90 @@
         </nav>
         <section class="hero" aria-labelledby="page-title">
           <div class="hero-copy">
-            <span class="eyebrow" data-en="🌱 Your farming companion" data-hi="🌱 खेती में आपका साथी">🌱 Your farming companion</span>
-            <h1 id="page-title" data-en="Smart farming support, right in your pocket." data-hi="खेती की स्मार्ट मदद, अब आपकी जेब में।">Smart farming support, right in your pocket.</h1>
-            <p data-en="Get practical crop guidance, irrigation planning, soil and pest care, scheme information, and expert support with the Kisaan Sathi Android app." data-hi="किसान साथी एंड्रॉइड ऐप के साथ फसल मार्गदर्शन, सिंचाई योजना, मिट्टी और कीट देखभाल, सरकारी योजनाओं की जानकारी और विशेषज्ञ सहायता पाएं।">Get practical crop guidance, irrigation planning, soil and pest care, scheme information, and expert support with the Kisaan Sathi Android app.</p>
+            <span class="eyebrow" data-en="🌱 One unified app · Every device" data-hi="🌱 एक जैसा ऐप · हर डिवाइस पर">🌱 One unified app · Every device</span>
+            <h1 id="page-title" data-en="Smart farming support, on every device." data-hi="खेती की स्मार्ट मदद, अब हर डिवाइस पर।">Smart farming support, on every device.</h1>
+            <p data-en="Download Kisaan Sathi for Android (Full &amp; Lite), Windows, and Linux. All apps share the same clean 6-tab layout." data-hi="एंड्रॉइड (फुल और लाइट), विंडोज़ और लिनक्स के लिए किसान साथी डाउनलोड करें। सभी ऐप में एक जैसा 6-टैब डिज़ाइन है।">Download Kisaan Sathi for Android (Full &amp; Lite), Windows, and Linux. All apps share the same clean 6-tab layout.</p>
             <div class="hero-actions">
-              <a class="download-button" href="Kisaan-Sathi.apk" download="Kisaan-Sathi.apk">
+              <a class="download-button windows-button" href="#platforms">
                 <span aria-hidden="true">⬇</span>
-                <span data-en="Download for Android" data-hi="एंड्रॉइड के लिए डाउनलोड करें">Download for Android</span>
-              </a>
-              <a class="download-button windows-button" href="Kisaan-Sathi.exe" download="Kisaan-Sathi.exe">
-                <span aria-hidden="true">⬇</span>
-                <span data-en="Download for Windows (.exe)" data-hi="विंडोज़ के लिए डाउनलोड करें (.exe)">Download for Windows (.exe)</span>
+                <span data-en="Choose Your Platform" data-hi="अपना डिवाइस चुनें">Choose Your Platform</span>
               </a>
               <a class="home-link" href="index.html" data-en="Explore the website" data-hi="वेबसाइट देखें">Explore the website</a>
             </div>
-            <p class="file-note" data-en="Android 7.0+ · APK (~19 MB)  ·  Windows 10/11 · Native App (~786 KB)" data-hi="एंड्रॉइड 7.0+ · APK (~19 MB)  ·  विंडोज़ 10/11 · नेटिव ऐप (~786 KB)">Android 7.0+ · APK (~19 MB)  ·  Windows 10/11 · Native App (~786 KB)</p>
+            <p class="file-note" data-en="Android Full/Lite (2.3 MB) · Windows (.exe, 89 MB) · Linux (x64, 38 MB)" data-hi="एंड्रॉइड फुल/लाइट (2.3 MB) · विंडोज़ (.exe, 89 MB) · लिनक्स (x64, 38 MB)">Android Full/Lite (2.3 MB) · Windows (.exe, 89 MB) · Linux (x64, 38 MB)</p>
           </div>
           <div class="app-visual">
             <img class="app-icon" src="kisaan-sathi-icon.jpeg" alt="Kisaan Sathi app icon" />
-            <p data-en="A practical toolkit for everyday farming decisions." data-hi="रोज़मर्रा के खेती के फैसलों के लिए एक उपयोगी टूलकिट।">A practical toolkit for everyday farming decisions.</p>
+            <p data-en="Home · Guides · Tools · AI · Contact · Settings" data-hi="होम · गाइड · टूल · AI · संपर्क · सेटिंग्स">Home · Guides · Tools · AI · Contact · Settings</p>
+          </div>
+        </section>
+
+        <section class="section" id="platforms" aria-labelledby="platforms-title">
+          <div class="section-heading">
+            <h2 id="platforms-title" data-en="Download for your device" data-hi="अपने डिवाइस के लिए डाउनलोड करें">Download for your device</h2>
+            <p data-en="Android Full &amp; Lite share the same 6-tab design with 10 farm tools &amp; 23 languages. Windows &amp; Linux share the exact same unified native desktop app." data-hi="Android Full व Lite में एक जैसा 6-टैब डिज़ाइन (10 टूल व 23 भाषाएं) है। Windows और Linux में बिल्कुल एक जैसा नेटिव डेस्कटॉप ऐप है।">Android Full &amp; Lite share the same 6-tab design with 10 farm tools &amp; 23 languages. Windows &amp; Linux share the exact same unified native desktop app.</p>
+          </div>
+
+          <div class="platform-group-title" data-en="Mobile App · Android" data-hi="मोबाइल ऐप · Android">Mobile App · Android</div>
+          <div class="platform-grid-1">
+            <article class="platform-card">
+              <div class="platform-card-head">
+                <span class="platform-badge" aria-hidden="true">🤖</span>
+                <div>
+                  <h3>Android</h3>
+                  <p class="platform-meta" data-en="Full (Android 8.0+) · Lite (Android 5.0+)" data-hi="फुल (Android 8.0+) · लाइट (Android 5.0+)">Full (Android 8.0+) · Lite (Android 5.0+)</p>
+                </div>
+              </div>
+              <p data-en="Pick Full for smooth motion on modern phones &amp; tablets, or Lite for zero-lag low-RAM performance on older phones. Both can install side-by-side." data-hi="नए फोन व टैबलेट के लिए Full (स्मूथ एनिमेशन) या पुराने/कम RAM फोन के लिए Lite चुनें। दोनों एक साथ भी इंस्टॉल हो सकते हैं।">Pick Full for smooth motion on modern phones &amp; tablets, or Lite for zero-lag low-RAM performance on older phones. Both can install side-by-side.</p>
+              <div class="platform-actions">
+                <a class="download-button" href="Kisaan-Sathi-Full.apk" download="Kisaan-Sathi-Full.apk">
+                  <span aria-hidden="true">⬇</span>
+                  <span data-en="Full APK (2.3 MB)" data-hi="फुल APK (2.3 MB)">Full APK (2.3 MB)</span>
+                </a>
+                <a class="download-button lite-button" href="Kisaan-Sathi-Lite.apk" download="Kisaan-Sathi-Lite.apk">
+                  <span aria-hidden="true">⬇</span>
+                  <span data-en="Lite APK (2.3 MB)" data-hi="लाइट APK (2.3 MB)">Lite APK (2.3 MB)</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="platform-group-title" data-en="Unified Desktop Apps · Windows &amp; Linux" data-hi="एक समान डेस्कटॉप ऐप · Windows और Linux">Unified Desktop Apps · Windows &amp; Linux</div>
+          <div class="platform-grid-2">
+            <article class="platform-card">
+              <div class="platform-card-head">
+                <span class="platform-badge" aria-hidden="true">🪟</span>
+                <div>
+                  <h3>Windows 10/11</h3>
+                  <p class="platform-meta" data-en="64-bit Portable · 89 MB" data-hi="64-bit पोर्टेबल · 89 MB">64-bit Portable · 89 MB</p>
+                </div>
+              </div>
+              <p data-en="Single-file native app with left sidebar, live 7-day weather, team portraits, Irrigation KPI planner, and offline reminders." data-hi="साइडबार, लाइव 7-दिन मौसम, टीम फोटो, सिंचाई कैलकुलेटर और ऑफ़लाइन रिमाइंडर वाला नेटिव ऐप।">Single-file native app with left sidebar, live 7-day weather, team portraits, Irrigation KPI planner, and offline reminders.</p>
+              <div class="platform-actions">
+                <a class="download-button windows-button" href="Kisaan-Sathi.exe" download="Kisaan-Sathi.exe">
+                  <span aria-hidden="true">⬇</span>
+                  <span data-en="Download .exe" data-hi=".exe डाउनलोड करें">Download .exe</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="platform-card">
+              <div class="platform-card-head">
+                <span class="platform-badge" aria-hidden="true">🐧</span>
+                <div>
+                  <h3>Linux (x64)</h3>
+                  <p class="platform-meta" data-en="Self-contained .zip · 38 MB" data-hi="सेल्फ-कंटेंड .zip · 38 MB">Self-contained .zip · 38 MB</p>
+                </div>
+              </div>
+              <p data-en="Identical 6-tab native desktop app for Ubuntu, Debian, Fedora, and Arch. Includes desktop launcher entry." data-hi="Ubuntu, Debian, Fedora और Arch के लिए बिल्कुल वही 6-टैब नेटिव डेस्कटॉप ऐप।">Identical 6-tab native desktop app for Ubuntu, Debian, Fedora, and Arch. Includes desktop launcher entry.</p>
+              <div class="platform-actions">
+                <a class="download-button linux-button" href="Kisaan-Sathi-Linux-x64.zip" download="Kisaan-Sathi-Linux-x64.zip">
+                  <span aria-hidden="true">⬇</span>
+                  <span data-en="Download Linux .zip" data-hi="Linux .zip डाउनलोड करें">Download Linux .zip</span>
+                </a>
+              </div>
+              <p class="platform-tip">Extract → <code>./KisaanSathi</code></p>
+            </article>
           </div>
         </section>
 
@@ -224,18 +322,83 @@
           </div>
         </section>
 
-        <section class="section install-panel" aria-labelledby="install-title">
-          <div>
-            <h2 id="install-title" data-en="Install in a few steps" data-hi="कुछ आसान चरणों में इंस्टॉल करें">Install in a few steps</h2>
-            <p data-en="The app is provided as an Android APK for direct download." data-hi="यह ऐप सीधे डाउनलोड के लिए Android APK के रूप में उपलब्ध है।">The app is provided as an Android APK for direct download.</p>
-            <p class="install-note" data-en="Your phone may ask you to allow installation from this browser. On Windows, just double-click Kisaan-Sathi.exe (if SmartScreen prompts, choose More info → Run anyway)." data-hi="आपका फोन इस ब्राउज़र से इंस्टॉल करने की अनुमति मांग सकता है। विंडोज़ पर सीधे Kisaan-Sathi.exe पर डबल-क्लिक करें (SmartScreen आने पर More info → Run anyway चुनें)।">Your phone may ask you to allow installation from this browser. On Windows, just double-click Kisaan-Sathi.exe (if SmartScreen prompts, choose More info → Run anyway).</p>
+        <section class="section install-panel install-tabs-wrap" id="install-guide" aria-labelledby="install-title">
+          <div class="install-header-row">
+            <div>
+              <h2 id="install-title" data-en="How to install each app" data-hi="हर ऐप को इंस्टॉल करने का तरीका">How to install each app</h2>
+              <p data-en="Choose your download below to see simple step-by-step instructions." data-hi="नीचे अपना डाउनलोड चुनें और आसान चरण-दर-चरण तरीका देखें।">Choose your download below to see simple step-by-step instructions.</p>
+            </div>
+            <div class="install-tabs" role="tablist" aria-label="Installation guide platform tabs">
+              <button class="install-tab" type="button" role="tab" aria-selected="true" aria-controls="guide-android-full" data-tab="guide-android-full" data-en="Android Full" data-hi="Android फुल">Android Full</button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-android-lite" data-tab="guide-android-lite" data-en="Android Lite" data-hi="Android लाइट">Android Lite</button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-windows" data-tab="guide-windows" data-en="Windows (.exe)" data-hi="Windows (.exe)">Windows (.exe)</button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-linux" data-tab="guide-linux" data-en="Linux (x64)" data-hi="Linux (x64)">Linux (x64)</button>
+            </div>
           </div>
-          <ol class="install-steps">
-            <li data-en="Tap “Download for Android” above and wait for the APK to finish downloading." data-hi="ऊपर “एंड्रॉइड के लिए डाउनलोड करें” पर टैप करें और APK डाउनलोड होने तक प्रतीक्षा करें।">Tap “Download for Android” above and wait for the APK to finish downloading.</li>
-            <li data-en="Open the downloaded Kisaan-Sathi.apk file from your notifications or Downloads folder." data-hi="डाउनलोड की गई Kisaan-Sathi.apk फ़ाइल को नोटिफिकेशन या Downloads फ़ोल्डर से खोलें।">Open the downloaded Kisaan-Sathi.apk file from your notifications or Downloads folder.</li>
-            <li data-en="Review Android’s install prompt, allow this source if asked, and tap Install." data-hi="Android के इंस्टॉल संदेश को पढ़ें, पूछे जाने पर इस स्रोत को अनुमति दें और Install पर टैप करें।">Review Android’s install prompt, allow this source if asked, and tap Install.</li>
-            <li data-en="Open Kisaan Sathi and choose your preferred language." data-hi="किसान साथी खोलें और अपनी पसंदीदा भाषा चुनें।">Open Kisaan Sathi and choose your preferred language.</li>
-          </ol>
+
+          <!-- Android Full -->
+          <div class="install-guide-panel active" id="guide-android-full" role="tabpanel">
+            <div class="install-guide-summary">
+              <h3 data-en="Android Full (Modern Phones &amp; Tablets)" data-hi="Android Full (नए फोन व टैबलेट)">Android Full (Modern Phones &amp; Tablets)</h3>
+              <p data-en="File: Kisaan-Sathi-Full.apk · Size: 2.3 MB · Android 8.0 or newer." data-hi="फ़ाइल: Kisaan-Sathi-Full.apk · आकार: 2.3 MB · Android 8.0 या नया।">File: Kisaan-Sathi-Full.apk · Size: 2.3 MB · Android 8.0 or newer.</p>
+              <div class="install-tip-box" data-en="Tip: Includes smooth animations, pulsing live weather badges, and all 6 tabs (Home, Guides, Tools, AI, Contact, Settings)." data-hi="टिप: इसमें स्मूथ एनिमेशन, लाइव मौसम बैज और सभी 6 टैब (होम, गाइड, टूल, AI, संपर्क, सेटिंग्स) शामिल हैं।">Tip: Includes smooth animations, pulsing live weather badges, and all 6 tabs (Home, Guides, Tools, AI, Contact, Settings).</div>
+            </div>
+            <ol class="install-steps">
+              <li data-en="Tap “Full APK (2.3 MB)” above and wait until the download completes." data-hi="ऊपर “फुल APK (2.3 MB)” पर टैप करें और डाउनलोड पूरा होने दें।">Tap “Full APK (2.3 MB)” above and wait until the download completes.</li>
+              <li data-en="Open Kisaan-Sathi-Full.apk from your notification bar or Downloads folder." data-hi="नोटिफिकेशन या Downloads फ़ोल्डर से Kisaan-Sathi-Full.apk खोलें।">Open Kisaan-Sathi-Full.apk from your notification bar or Downloads folder.</li>
+              <li data-en="If Android asks for permission, tap Settings → enable “Allow from this source” → go back." data-hi="अनुमति मांगने पर Settings → “Allow from this source” चालू करें → वापस आएं।">If Android asks for permission, tap Settings → enable “Allow from this source” → go back.</li>
+              <li data-en="Tap Install, then open Kisaan Sathi. Pick your language, Dark Mode, or Text Size inside the Settings tab." data-hi="Install दबाएं, फिर किसान साथी खोलें। Settings टैब से भाषा, डार्क मोड या टेक्स्ट आकार चुनें।">Tap Install, then open Kisaan Sathi. Pick your language, Dark Mode, or Text Size inside the Settings tab.</li>
+            </ol>
+          </div>
+
+          <!-- Android Lite -->
+          <div class="install-guide-panel" id="guide-android-lite" role="tabpanel">
+            <div class="install-guide-summary">
+              <h3 data-en="Android Lite (Old / Low-RAM Phones)" data-hi="Android Lite (पुराने / कम RAM फोन)">Android Lite (Old / Low-RAM Phones)</h3>
+              <p data-en="File: Kisaan-Sathi-Lite.apk · Size: 2.3 MB · Android 5.0 or newer." data-hi="फ़ाइल: Kisaan-Sathi-Lite.apk · आकार: 2.3 MB · Android 5.0 या नया।">File: Kisaan-Sathi-Lite.apk · Size: 2.3 MB · Android 5.0 or newer.</p>
+              <div class="install-tip-box" data-en="Tip: Disables heavy animations and uses low-RAM images so it runs smoothly even on 1–2 GB RAM phones. It installs side-by-side with Full!" data-hi="टिप: भारी एनिमेशन बंद और कम RAM वाली इमेज — 1–2 GB RAM फोन पर भी तेज़ चलता है। यह Full के साथ अलग से इंस्टॉल होता है!">Tip: Disables heavy animations and uses low-RAM images so it runs smoothly even on 1–2 GB RAM phones. It installs side-by-side with Full!</div>
+            </div>
+            <ol class="install-steps">
+              <li data-en="Tap “Lite APK (2.3 MB)” above and wait for Kisaan-Sathi-Lite.apk to finish downloading." data-hi="ऊपर “लाइट APK (2.3 MB)” पर टैप करें और डाउनलोड पूरा होने दें।">Tap “Lite APK (2.3 MB)” above and wait for Kisaan-Sathi-Lite.apk to finish downloading.</li>
+              <li data-en="Open the downloaded APK from your Files / Downloads app." data-hi="अपनी Files या Downloads ऐप से APK खोलें।">Open the downloaded APK from your Files / Downloads app.</li>
+              <li data-en="Allow “Unknown sources” / “Install unknown apps” if prompted (on Android 5–7, check Security → Unknown sources)." data-hi="पूछे जाने पर “Unknown sources” चालू करें (Android 5–7 में Security → Unknown sources)।">Allow “Unknown sources” / “Install unknown apps” if prompted (on Android 5–7, check Security → Unknown sources).</li>
+              <li data-en="Tap Install and launch “Kisaan Sathi Lite” (you’ll see a gold LITE badge at the top)." data-hi="Install दबाएं और “Kisaan Sathi Lite” खोलें (ऊपर पीला LITE बैज दिखेगा)।">Tap Install and launch “Kisaan Sathi Lite” (you’ll see a gold LITE badge at the top).</li>
+            </ol>
+          </div>
+
+          <!-- Windows -->
+          <div class="install-guide-panel" id="guide-windows" role="tabpanel">
+            <div class="install-guide-summary">
+              <h3 data-en="Windows 10 / 11 Desktop App" data-hi="Windows 10 / 11 डेस्कटॉप ऐप">Windows 10 / 11 Desktop App</h3>
+              <p data-en="File: Kisaan-Sathi.exe · Size: 89 MB · Portable (no setup wizard needed)." data-hi="फ़ाइल: Kisaan-Sathi.exe · आकार: 89 MB · पोर्टेबल (इंस्टॉलेशन की ज़रूरत नहीं)।">File: Kisaan-Sathi.exe · Size: 89 MB · Portable (no setup wizard needed).</p>
+              <div class="install-tip-box" data-en="Shortcuts: Ctrl+1–5 switch sidebar pages · Ctrl+D toggles Dark Mode · Ctrl+L switches English/Hindi." data-hi="शॉर्टकट: Ctrl+1–5 से पेज बदलें · Ctrl+D डार्क मोड · Ctrl+L भाषा बदलें।">Shortcuts: Ctrl+1–5 switch sidebar pages · Ctrl+D toggles Dark Mode · Ctrl+L switches English/Hindi.</div>
+            </div>
+            <ol class="install-steps">
+              <li data-en="Click “Download .exe” above and save Kisaan-Sathi.exe to your Desktop or Downloads folder." data-hi="ऊपर “.exe डाउनलोड करें” पर क्लिक करें और फ़ाइल Desktop या Downloads में सेव करें।">Click “Download .exe” above and save Kisaan-Sathi.exe to your Desktop or Downloads folder.</li>
+              <li data-en="Double-click Kisaan-Sathi.exe to launch immediately — no installer required." data-hi="Kisaan-Sathi.exe पर डबल-क्लिक करें — यह बिना इंस्टॉलेशन के तुरंत खुलता है।">Double-click Kisaan-Sathi.exe to launch immediately — no installer required.</li>
+              <li data-en="If Windows SmartScreen shows “Windows protected your PC”, click “More info” → “Run anyway”." data-hi="अगर Windows SmartScreen दिखे, तो “More info” → “Run anyway” पर क्लिक करें।">If Windows SmartScreen shows “Windows protected your PC”, click “More info” → “Run anyway”.</li>
+              <li data-en="Optional: Open Settings inside the app to switch Hindi, Dark Mode, or Text Size." data-hi="वैकल्पिक: ऐप की Settings से हिंदी, डार्क मोड या टेक्स्ट आकार बदलें।">Optional: Open Settings inside the app to switch Hindi, Dark Mode, or Text Size.</li>
+            </ol>
+          </div>
+
+          <!-- Linux -->
+          <div class="install-guide-panel" id="guide-linux" role="tabpanel">
+            <div class="install-guide-summary">
+              <h3 data-en="Linux Desktop App (x64)" data-hi="Linux डेस्कटॉप ऐप (x64)">Linux Desktop App (x64)</h3>
+              <p data-en="File: Kisaan-Sathi-Linux-x64.zip · Size: 38 MB · Ubuntu, Debian, Fedora, Arch." data-hi="फ़ाइल: Kisaan-Sathi-Linux-x64.zip · आकार: 38 MB · Ubuntu, Debian, Fedora, Arch.">File: Kisaan-Sathi-Linux-x64.zip · Size: 38 MB · Ubuntu, Debian, Fedora, Arch.</p>
+              <div class="install-tip-box" data-en="Tip: Self-contained binary — no .NET installation needed. Includes kisaan-sathi.desktop launcher file." data-hi="टिप: इसमें .NET अलग से इंस्टॉल करने की ज़रूरत नहीं। अंदर kisaan-sathi.desktop फ़ाइल भी दी गई है।">Tip: Self-contained binary — no .NET installation needed. Includes kisaan-sathi.desktop launcher file.</div>
+              <div class="cmd-box">
+                <code id="linux-cmd">unzip Kisaan-Sathi-Linux-x64.zip && cd Kisaan-Sathi-Linux && chmod +x ./KisaanSathi && ./KisaanSathi</code>
+                <button class="copy-cmd-btn" type="button" id="copy-linux-cmd" data-en="Copy" data-hi="कॉपी करें">Copy</button>
+              </div>
+            </div>
+            <ol class="install-steps">
+              <li data-en="Click “Download Linux .zip” above and save it to your Downloads folder." data-hi="ऊपर “Linux .zip डाउनलोड करें” पर क्लिक करें और Downloads में सेव करें।">Click “Download Linux .zip” above and save it to your Downloads folder.</li>
+              <li data-en="Extract Kisaan-Sathi-Linux-x64.zip (right-click → Extract Here, or run unzip in Terminal)." data-hi="Kisaan-Sathi-Linux-x64.zip को Extract करें (right-click → Extract Here या Terminal में unzip)।">Extract Kisaan-Sathi-Linux-x64.zip (right-click → Extract Here, or run unzip in Terminal).</li>
+              <li data-en="Open Terminal inside the extracted Kisaan-Sathi-Linux folder and mark the app executable with chmod +x ./KisaanSathi." data-hi="Kisaan-Sathi-Linux फ़ोल्डर में Terminal खोलें और chmod +x ./KisaanSathi चलाएं।">Open Terminal inside the extracted Kisaan-Sathi-Linux folder and mark the app executable with chmod +x ./KisaanSathi.</li>
+              <li data-en="Run ./KisaanSathi to launch! All settings &amp; reminders save locally in your home config folder." data-hi="./KisaanSathi चलाकर ऐप खोलें! आपकी सेटिंग्स और रिमाइंडर लोकल फ़ोल्डर में सुरक्षित रहते हैं।">Run ./KisaanSathi to launch! All settings &amp; reminders save locally in your home config folder.</li>
+            </ol>
+          </div>
         </section>
       </main>
 
@@ -268,6 +431,32 @@
         window.kisaanSathiLanguageTransition(languageToggle, () => setLanguage(!isHindi));
       });
       setLanguage(isHindi);
+
+      // Interactive installation guide tabs
+      const installTabs = Array.from(document.querySelectorAll('.install-tab'));
+      const installPanels = Array.from(document.querySelectorAll('.install-guide-panel'));
+      installTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.dataset.tab;
+          installTabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+          installPanels.forEach((p) => p.classList.toggle('active', p.id === targetId));
+        });
+      });
+
+      // Copy button for Linux install command
+      const copyLinuxBtn = document.getElementById('copy-linux-cmd');
+      if (copyLinuxBtn) {
+        copyLinuxBtn.addEventListener('click', async () => {
+          const cmd = document.getElementById('linux-cmd')?.textContent?.trim() || '';
+          try {
+            await navigator.clipboard.writeText(cmd);
+            copyLinuxBtn.textContent = isHindi ? 'कॉपी हो गया!' : 'Copied!';
+            setTimeout(() => { copyLinuxBtn.textContent = isHindi ? 'कॉपी करें' : 'Copy'; }, 1800);
+          } catch {
+            copyLinuxBtn.textContent = isHindi ? 'मैनुअल कॉपी करें' : 'Select & copy';
+          }
+        });
+      }
     </script>
     <script src="theme.js?v=4"></script>
     <script src="language-manager.js?v=3"></script>

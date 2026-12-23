@@ -36,6 +36,14 @@
     {
       "source": "/Kisaan-Sathi-windows/(.*)",
       "destination": "/404.html"
+    },
+    {
+      "source": "/Kisaan-Sathi-desktop",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/Kisaan-Sathi-desktop/(.*)",
+      "destination": "/404.html"
     }
   ]
 }

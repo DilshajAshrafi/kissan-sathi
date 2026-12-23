@@ -13,6 +13,7 @@ const contentTypes = new Map([
   ['.apk', 'application/vnd.android.package-archive'],
   ['.css', 'text/css; charset=utf-8'],
   ['.exe', 'application/octet-stream'],
+  ['.gz', 'application/gzip'],
   ['.html', 'text/html; charset=utf-8'],
   ['.jpeg', 'image/jpeg'],
   ['.jpg', 'image/jpeg'],
@@ -22,7 +23,9 @@ const contentTypes = new Map([
   ['.mp4', 'video/mp4'],
   ['.png', 'image/png'],
   ['.svg', 'image/svg+xml'],
+  ['.webmanifest', 'application/manifest+json; charset=utf-8'],
   ['.webp', 'image/webp'],
+  ['.zip', 'application/zip'],
 ]);
 
 function sendJson(response, statusCode, payload) {
@@ -103,6 +106,7 @@ async function serveStaticFile(request, response, pathname) {
     '/netlify',
     '/kisaan-sathi-app',
     '/kisaan-sathi-windows',
+    '/kisaan-sathi-desktop',
     '/.git',
     '/node_modules',
   ];

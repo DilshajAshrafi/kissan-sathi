@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kisaan-sathi-v33';
+const CACHE_NAME = 'kisaan-sathi-v41';
 const APP_SHELL = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const APP_SHELL = [
   './site-enhancements.js',
   './motion.js',
   './favicon.svg',
+  './manifest.webmanifest',
   './kisaan-sathi-icon.jpeg',
   './irrigation-support.html',
   './crop-consultation.html',
@@ -28,6 +29,8 @@ function shouldSkipCache(url) {
   return (
     lowerPath.endsWith('.apk') ||
     lowerPath.endsWith('.exe') ||
+    lowerPath.endsWith('.zip') ||
+    lowerPath.endsWith('.gz') ||
     lowerPath.endsWith('.mp4') ||
     lowerPath.startsWith('/api/')
   );

@@ -57,6 +57,18 @@
   force = true
 
 [[redirects]]
+  from = "/Kisaan-Sathi-desktop"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/Kisaan-Sathi-desktop/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/api/chat"
   to = "/.netlify/functions/chat"
   status = 200

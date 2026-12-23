@@ -2,3 +2,10 @@
 .env.*
 !.env.example
 node_modules/
+**/bin/
+**/obj/
+**/publish/
+*.jks
+*.keystore
+keystore.properties
+local.properties
